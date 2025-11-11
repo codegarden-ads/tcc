@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/jpeg" href="img/preto.png">
+    <style>
+        body {
+            background: linear-gradient(120deg, #181818 80%, #222 100%);
+            color: #fff;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            padding-top: 90px;
+        }
+        #site-header {
+            text-align: center;
+            padding-top: 18px;
+            padding-bottom: 4px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        #site-header h1 a {
+            color: #f4f4f4;
+            font-family: 'Playfair Display', 'Montserrat', serif !important;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 900 !important;
+            text-shadow: 0 2px 12px #000, 0 0 8px #f8f8f8aa;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        #site-header h1 a:hover {
+            color: #fff;
+            text-shadow: 0 2px 16px #eceae6, 0 0 8px #fff;
+        }
+        .navbar.site-nav {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9;
+        }
+        .navbar-nav {
+            float: none;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+        }
+        .navbar-nav > li > a {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            background: transparent;
+            box-shadow: 0 0 0 #efeeea;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            position: relative;
+            text-decoration: none;
+            display: block;
+        }
+        .navbar-nav > li.active > a,
+        .navbar-nav > li > a:hover,
+        .navbar-nav > li > a:focus {
+            background: linear-gradient(90deg, #f6f6f5 60%, #0e0e0e 100%) !important;
+            color: #181818 !important;
+            box-shadow: 0 4px 24px #ffffffcc, 0 0 8px #1d1d1c99 !important;
+            border: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar-nav > li > a::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: -75%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(238, 232, 232, 0.15) 0%, rgba(18, 18, 18, 0) 100%);
+            transform: skewX(-20deg);
+            transition: left 0.5s;
+            pointer-events: none;
+        }
+        .navbar-nav > li > a:hover::after,
+        .navbar-nav > li.active > a::after {
+            left: 120%;
+        }
+        .content-block {
+            background: #222;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+        }
+        .block-heading h1 {
+            color: #ecebe8 !important;
+            font-family: 'Playfair Display', 'Montserrat', serif !important;
+            font-size: 2.2rem;
+            font-weight: 900 !important;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .block-heading h1::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #0f0f0e 60%, #fff2cc 100%);
+            margin: 16px auto 0 auto;
+            border-radius: 2px;
+        }
+        .block-heading p {
+            color: #ccc;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .contact-form {
+            background: rgba(24,24,24,0.85);
+            border-radius: 18px;
+            padding: 32px 28px 24px 28px;
+            box-shadow: 0 4px 32px #d4af3722;
+            border: 1.5px solid #ffffff;
+            max-width: 420px;
+            margin: 0 auto 24px auto;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(34,34,34,0.95);
+            color: #fff;
+            border: 1.5px solid #2a2a29;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            padding: 12px 18px;
+            font-size: 1.08rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px #d4af3722;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #eeece9;
+            box-shadow: 0 0 12px #323131cc;
+            outline: none;
+        }
+        .contact-form input[type="submit"] {
+            background: linear-gradient(90deg, #eeeaea 60%, #040404 100%);
+            color: #181818;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            padding: 12px 36px;
+            font-size: 1.15rem;
+            margin-top: 8px;
+            box-shadow: 0 4px 24px #414140aa;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+        }
+        .contact-form input[type="submit"]:hover {
+            background: #e4e4e4;
+            color: #1b1b1a;
+            box-shadow: 0 8px 32px #5f5f5dcc;
+        }
+        #loginError {
+            color: #fff2cc;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+        #site-footer {
+            background: #181818;
+            color: #fffdf6;
+            padding: 20px 0 10px 0;
+            border-top: 2px solid #1b1b1a;
+            box-shadow: 0 -2px 24px #43424144;
+            text-shadow: 0 1px 8px #000;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+        }
+        #site-footer a {
+            color: #f6f6f5;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        #site-footer a:hover {
+            color: #fffefa;
+        }
+        @media (max-width: 767px) {
+            body {
+                padding-top: 60px;
+            }
+            #site-header h1 a {
+                font-size: 1.3rem;
+            }
+            .navbar-nav > li > a {
+                font-size: 1rem;
+                padding: 10px 10px;
+            }
+        }
+    </style>
+</head>
+    <body>
+        <div class="content-block" id="header" style="background: transparent; box-shadow: none; margin-bottom: 0; position: relative; overflow: hidden; min-height: 420px;">
+            <video id="bg-video" autoplay loop muted playsinline
+            style="position: fixed; top: 0; left: 0; min-width: 100vw; min-height: 100vh; width: auto; height: auto; z-index: -1; object-fit: cover;">
+            <source src="7534244-hd_1920_1080_25fps.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo em HTML5.
+            </video>
+            <div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(24,24,24,0.85) 0%, rgba(24,24,24,0.5) 60%, rgba(24,24,24,0.85) 100%);"></div>
+        <div class="top-bar-fixed" style="position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(24,24,24,0.98);box-shadow:0 2px 16px #0008;">
+            <header id="site-header" class="clearfix">
+                <h1><a href="#">Pixels</a></h1>
+            </header>
+            <nav class="navbar site-nav" role="navigation">
+                <ul class="navbar-nav">
+                    <li><a href="index.html"><i class="fa fa-home"></i> <span>Início</span></a></li>
+                    <li><a href="#portfolio"><i class="fa fa-graduation-cap"></i> Cursos</a></li>
+                    <li><a href="#about"><i class="fa fa-info-circle"></i> Sobre Nós</a></li>
+                    <li><a href="#testimonials"><i class="fa fa-users"></i> Avaliações</a></li>
+                    <li><a href="#contact"><i class="fa fa-phone-square"></i> Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Adicione o CDN do Font Awesome para os ícones -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <main>
+            <section class="content-block" style="max-width:420px;margin:60px auto 0 auto;padding:36px 32px 28px 32px;box-shadow:0 8px 40px #d4af3722,0 2px 16px #0008;">
+            <div class="block-heading" style="text-align:center;">
+                <h1>Entrar</h1>
+                <p>Seja um do nossos alunos</p>
+            </div>
+
+          <form id="loginForm" class="contact-form" style="overflow:hidden;position:relative;animation:fadeInUp 1s cubic-bezier(.23,1.01,.32,1) 0.2s both; display: flex; flex-direction: column; align-items: center;">
+    
+ 
+
+    <!-- E-mail -->
+    <label for="email" style="animation:slideInLeft 0.8s 0.2s both; align-self: flex-start;">E-mail</label>
+    <input type="email" id="email" name="email" placeholder="E-mail" required style="animation:slideInRight 0.8s 0.3s both; width:100%;">
+
+    <!-- Senha -->
+    <label for="password" style="animation:slideInLeft 0.8s 0.4s both; align-self: flex-start;">Senha</label>
+    <input type="password" id="password" name="password" placeholder="Senha" required style="animation:slideInRight 0.8s 0.5s both; width:100%;">
+
+    <!-- Botão Entrar -->
+    <input type="submit" value="Entrar" class="btn-hire" style="width:100%;animation:bounceIn 0.9s 0.6s both;">
+
+    <!-- Google Sign In -->
+    <button id="googleSignInBtn" type="button" class="google-btn" style="width:100%;margin-top:12px;padding:12px 0;background:#fff;color:#181818;font-weight:700;border:none;border-radius:30px;box-shadow:0 2px 8px #0001;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:background 0.3s,box-shadow 0.3s, color 0.3s;animation:bounceIn 0.9s 0.7s both;">
+        <i class="fa fa-google" style="font-size:1.2em;"></i> Entrar com Google
+    </button>
+
+    <!-- Erro de Login -->
+    <div id="loginError" style="color:#fff2cc; display:none; margin-top:10px; font-weight:bold; animation:fadeIn 0.7s 0.8s both; text-align:center;"></div>
+</form>
+
+            <style>
+            @keyframes fadeInUp {
+                0% { opacity: 0; transform: translateY(40px);}
+                100% { opacity: 1; transform: translateY(0);}
+            }
+            @keyframes slideInLeft {
+                0% { opacity: 0; transform: translateX(-40px);}
+                100% { opacity: 1; transform: translateX(0);}
+            }
+            @keyframes slideInRight {
+                0% { opacity: 0; transform: translateX(40px);}
+                100% { opacity: 1; transform: translateX(0);}
+            }
+            @keyframes bounceIn {
+                0% { opacity: 0; transform: scale(0.8);}
+                60% { opacity: 1; transform: scale(1.05);}
+                80% { transform: scale(0.97);}
+                100% { transform: scale(1);}
+            }
+            @keyframes fadeIn {
+                0% { opacity: 0;}
+                100% { opacity: 1;}
+            }
+            /* Floating label effect */
+            .contact-form label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                color: #f6f6f5;
+                transition: color 0.3s;
+            }
+            .contact-form input:focus + label,
+            .contact-form input:not(:placeholder-shown) + label {
+                color: #ffe082;
+            }
+            /* Animated input border */
+            .contact-form input[type="email"],
+            .contact-form input[type="password"] {
+                position: relative;
+                z-index: 1;
+                background: rgba(34,34,34,0.95);
+                border: 1.5px solid #2a2a29;
+                transition: border-color 0.4s, box-shadow 0.4s;
+            }
+            .contact-form input[type="email"]:focus,
+            .contact-form input[type="password"]:focus {
+                border-color: #ffe082;
+                box-shadow: 0 0 16px #ffe08255;
+            }
+            /* Animated button hover */
+            .btn-hire {
+                position: relative;
+                overflow: hidden;
+                z-index: 1;
+            }
+            .btn-hire::before {
+                content: "";
+                position: absolute;
+                left: -60%;
+                top: 0;
+                width: 120%;
+                height: 100%;
+                background: linear-gradient(90deg, #ffe082 0%, #fffde7 100%);
+                opacity: 0.15;
+                transform: skewX(-20deg);
+                transition: left 0.5s;
+                z-index: 0;
+            }
+            .btn-hire:hover::before {
+                left: 100%;
+            }
+            .btn-hire:hover {
+                background: linear-gradient(90deg, #ffe082 60%, #fffde7 100%) !important;
+                color: #181818 !important;
+                box-shadow: 0 8px 32px #ffe08299;
+            }
+            /* Google button style */
+            .google-btn:hover {
+                background: #f5f5f5;
+                box-shadow: 0 4px 20px #0001;
+                color: #181818;
+            }
+            /* Center the form and its content */
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-form input,
+            .contact-form label {
+                width: 100%;
+                max-width: 340px;
+            }
+            </style>
+          
+        </main>
+        <footer id="site-footer" style="text-align:center;">
+            &copy; 2024 Developer. Todos os direitos reservados.
+        </footer>
+        <!-- Firebase SDKs -->
+   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCPx_Pb33DazodU-0ZoSiLWipO2VM3E0po",
+      authDomain: "novo-tcc.firebaseapp.com",
+      projectId: "novo-tcc",
+      storageBucket: "novo-tcc.appspot.com",
+      messagingSenderId: "117694819431",
+      appId: "1:117694819431:web:c02427119a75c85fa1f8c2",
+      measurementId: "G-7NP7MBJ5VJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+
+      const email = e.target.email.value.trim();
+      const password = e.target.password.value;
+
+      try {
+        // Tenta criar conta
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        
+        // Salva email no Firestore
+        await setDoc(doc(db, "users", userCredential.user.uid), {
+          email: email
+        });
+
+        // Redireciona para perfil
+        window.location.href = "perfil.html";
+
+      } catch (createError) {
+        if (createError.code === "auth/email-already-in-use") {
+          // Se já existe, tenta login
+          try {
+            await signInWithEmailAndPassword(auth, email, password);
+            window.location.href = "perfil.html";
+          } catch (loginError) {
+            loginError.textContent = "Erro no login: " + loginError.message;
+          }
+        } else {
+          loginError.textContent = "Erro: " + createError.message;
+        }
+      }
+    });
+  </script>

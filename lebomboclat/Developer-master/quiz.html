@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz de Lógica em JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fontes Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Playfair+Display:700,900|Oswald:400,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+     <link rel="icon" type="image/jpeg" href="img/preto.png">
+    <style>
+        body {
+            background: linear-gradient(120deg, #181818 80%, #222 100%);
+            color: #fff;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+            padding-top: 130px;
+            margin: 0;
+        }
+        .top-bar-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #181818 80%, #222 100%);
+            box-shadow: 0 2px 16px #000a;
+            z-index: 1000;
+            padding: 0;
+            transition: background 0.3s;
+        }
+        #site-header {
+            text-align: center;
+            padding-top: 18px;
+            padding-bottom: 4px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #site-header h1 {
+            margin: 0;
+        }
+        #site-header h1 a {
+            color: #f4f4f4;
+            font-family: 'Oswald', 'Roboto Condensed', Arial, sans-serif;
+            font-size: 2.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            text-shadow: 0 2px 12px #000, 0 0 8px #f8f8f8aa;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        #site-header h1 a:hover {
+            color: #fff;
+            text-shadow: 0 2px 16px #eceae6, 0 0 8px #fff;
+        }
+        .navbar.site-nav {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9;
+        }
+        .navbar-header {
+            display: none;
+        }
+        .navbar-nav,
+        .nav.navbar-nav {
+            float: none;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+        }
+        .navbar-nav > li,
+        .nav.navbar-nav li {
+            display: inline-block;
+        }
+        .navbar-nav > li > a,
+        .nav.navbar-nav li a {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            background: transparent;
+            box-shadow: 0 0 0 #efeeea;
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-nav > li.active > a,
+        .navbar-nav > li > a:hover,
+        .navbar-nav > li > a:focus,
+        .nav.navbar-nav li.active a,
+        .nav.navbar-nav li a:hover,
+        .nav.navbar-nav li a:focus {
+            background: linear-gradient(90deg, #f6f6f5 60%, #0e0e0e 100%) !important;
+            color: #181818 !important;
+            box-shadow: 0 4px 24px #ffffffcc, 0 0 8px #1d1d1c99 !important;
+            border: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar-nav > li > a::after,
+        .nav.navbar-nav li a::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: -75%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(238, 232, 232, 0.15) 0%, rgba(18, 18, 18, 0) 100%);
+            transform: skewX(-20deg);
+            transition: left 0.5s;
+            pointer-events: none;
+        }
+        .navbar-nav > li > a:hover::after,
+        .navbar-nav > li.active > a::after,
+        .nav.navbar-nav li a:hover::after,
+        .nav.navbar-nav li.active a::after {
+            left: 120%;
+        }
+        @media (max-width: 900px) {
+            .navbar-nav,
+            .nav.navbar-nav {
+                gap: 12px;
+            }
+            #site-header h1 a {
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .navbar-header {
+                display: block;
+                text-align: right;
+                padding: 8px 16px 0 0;
+            }
+            .navbar-toggle {
+                background: none;
+                border: none;
+                color: #f6f6f6;
+                cursor: pointer;
+                outline: none;
+                font-size: 1.8rem;
+            }
+            .collapse.navbar-collapse {
+                display: none;
+            }
+            .collapse.navbar-collapse.open {
+                display: block;
+                background: #181818;
+                padding-bottom: 10px;
+                box-shadow: 0 4px 24px #0005;
+            }
+            .navbar-nav,
+            .nav.navbar-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+            }
+            .navbar-nav > li,
+            .nav.navbar-nav li {
+                width: 100%;
+            }
+            .navbar-nav > li > a,
+            .nav.navbar-nav li a {
+                width: 100%;
+                padding: 12px 18px;
+                border-radius: 0;
+                font-size: 1.05rem;
+                box-shadow: none;
+            }
+            #site-header {
+                padding-top: 10px;
+                padding-bottom: 2px;
+            }
+        }
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(24, 24, 24, 0.85);
+            border: 2px solid #fcfcf9;
+            border-radius: 18px;
+            box-shadow: 0 8px 40px #d4af3722, 0 2px 16px #0008;
+            max-width: 420px;
+            margin: 60px auto 0 auto;
+            padding: 36px 28px 32px 28px;
+            text-align: center;
+            backdrop-filter: blur(6px);
+        }
+        .quiz-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 2px 12px #000, 0 0 8px #fff2cc66;
+            margin-bottom: 18px;
+        }
+        .question {
+            font-size: 1.18rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #f6f6f6;
+            text-shadow: 0 2px 8px #000;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .options button {
+            background: linear-gradient(90deg, #f6f6f4 60%, #171716 100%);
+            color: #181818;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            padding: 12px 0;
+            font-size: 1.08rem;
+            box-shadow: 0 4px 24px #585857aa;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+            cursor: pointer;
+            width: 100%;
+            outline: none;
+        }
+        .options button:hover {
+            background: linear-gradient(90deg, #f1f0ee 60%, #41403f 100%);
+            color: #141312;
+            box-shadow: 0 8px 32px #252524cc;
+            transform: translateY(-2px) scale(1.04);
+        }
+        .result {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 10px;
+            min-height: 28px;
+            color: #ffe066;
+            text-shadow: 0 2px 8px #000;
+        }
+        @media (max-width: 500px) {
+            .quiz-container {
+                padding: 18px 6vw 20px 6vw;
+                max-width: 98vw;
+            }
+            .quiz-container h2 {
+                font-size: 1.3rem;
+            }
+            .question {
+                font-size: 1rem;
+            }
+            .options button {
+                font-size: 0.98rem;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar-fixed">
+        <header id="site-header" class="clearfix">
+            <h1><a href="#">Pixels</a></h1>
+        </header>
+        <nav class="navbar site-nav" role="navigation">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" id="navbar-toggle">
+                    <i class="fa fa-bars fa-2x"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html"><i class="fa fa-home"></i> <span>Início</span></a></li>
+                    <li><a href="jogos.html"><i class="fa fa-graduation-cap"></i>Jogos</a></li>
+                    <li><a href="#about"><i class="fa fa-info-circle"></i> Cursos</a></li>
+                    <li><a href="#testimonials"><i class="fa fa-users"></i>Sobre Nós</a></li>
+                    <li><a href="#contact"><i class="fa fa-phone-square"></i> Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <div class="quiz-container">
+        <h2>Quiz de Lógica em JavaScript</h2>
+        <div class="question" id="question">Carregando pergunta...</div>
+        <div class="options" id="options"></div>
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        // Navbar mobile toggle
+        document.getElementById('navbar-toggle').onclick = function() {
+            var nav = document.getElementById('bs-example-navbar-collapse-1');
+            nav.classList.toggle('open');
+        };
+
+        const quiz = [
+            {
+                question: "1. Qual é o resultado de: 3 + 4 * 2?",
+                options: ["14", "11", "10", "16"],
+                answer: "11"
+            },
+            {
+                question: "2. Em lógica booleana, o que representa 'true && false'?",
+                options: ["true", "false", "undefined", "erro"],
+                answer: "false"
+            },
+            {
+                question: "3. Qual estrutura de controle usamos para repetir ações até uma condição ser falsa?",
+                options: ["if", "for", "else", "switch"],
+                answer: "for"
+            },
+            {
+                question: "4. Em JavaScript, o que retorna: typeof '123'?",
+                options: ["number", "string", "boolean", "undefined"],
+                answer: "string"
+            },
+            {
+                question: "5. Qual desses NÃO é um tipo de dado primitivo em JavaScript?",
+                options: ["string", "boolean", "object", "number"],
+                answer: "object"
+            },
+            {
+                question: "6. Qual operador representa OU lógico?",
+                options: ["&&", "||", "!", "??"],
+                answer: "||"
+            },
+            {
+                question: "7. O que significa 'NaN' em JavaScript?",
+                options: ["Nome de variável", "Erro de lógica", "Não é um número", "Novo array numérico"],
+                answer: "Não é um número"
+            },
+            {
+                question: "8. Qual desses códigos cria uma função corretamente?",
+                options: [
+                    "funcao minhaFunc() {}",
+                    "function minhaFunc() {}",
+                    "minhaFunc() function {}",
+                    "function: minhaFunc() {}"
+                ],
+                answer: "function minhaFunc() {}"
+            },
+            {
+                question: "9. Qual é o resultado de 5 === '5'?",
+                options: ["true", "false", "erro", "undefined"],
+                answer: "false"
+            },
+            {
+                question: "10. Qual comando usamos para exibir algo no console?",
+                options: ["log()", "print()", "console.log()", "mostrar()"],
+                answer: "console.log()"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quiz[currentQuestion];
+            document.getElementById("question").textContent = q.question;
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+
+            q.options.forEach(option => {
+                const btn = document.createElement("button");
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(option);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            const resultDiv = document.getElementById("result");
+            if (selected === quiz[currentQuestion].answer) {
+                score++;
+                resultDiv.textContent = "✅ Resposta correta!";
+                resultDiv.style.color = "#aaff77";
+            } else {
+                resultDiv.textContent = `❌ Errado. Resposta certa: ${quiz[currentQuestion].answer}`;
+                resultDiv.style.color = "#ffe066";
+            }
+
+            // Desabilita botões após resposta
+            Array.from(document.getElementById("options").children).forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = 0.7;
+                if(btn.textContent === quiz[currentQuestion].answer) {
+                    btn.style.background = "linear-gradient(90deg, #ffe066 60%, #171716 100%)";
+                }
+            });
+
+            setTimeout(() => {
+                resultDiv.textContent = "";
+                currentQuestion++;
+                if (currentQuestion < quiz.length) {
+                    loadQuestion();
+                } else {
+                    showFinalScore();
+                }
+            }, 1500);
+        }
+
+        function showFinalScore() {
+            document.getElementById("question").textContent = "Quiz Concluído!";
+            document.getElementById("options").innerHTML = "";
+            document.getElementById("result").textContent = `Você acertou ${score} de ${quiz.length} perguntas.`;
+            document.getElementById("result").style.color = "#ffe066";
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

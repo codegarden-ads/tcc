@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exercicíos W3.CSS</title>
+  <style>
+    :root {
+      --primary: #ffd700;
+      --primary-dark: #d4af37;
+      --background: #181818;
+      --section-bg: #232323;
+      --border: #d4af37;
+      --correct-bg: #2e7d32;
+      --correct-text: #eaffea;
+      --incorrect-bg: #c62828;
+      --incorrect-text: #ffeaea;
+      --radio-size: 22px;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--background);
+      color: var(--primary);
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 24px 12px 40px 12px;
+      box-shadow: 0 8px 32px #0006;
+      border-radius: 14px;
+    }
+    h1 {
+      color: var(--primary-dark);
+      text-align: center;
+      margin-bottom: 36px;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px #0008;
+    }
+    section {
+      background: var(--section-bg);
+      border: 1.5px solid var(--border);
+      padding: 22px 18px 18px 18px;
+      margin-bottom: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0003;
+      transition: box-shadow 0.2s;
+    }
+    section:hover {
+      box-shadow: 0 4px 16px #0005;
+    }
+    .question {
+      font-weight: 600;
+      margin-bottom: 18px;
+      font-size: 1.08rem;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+    /* Custom radio buttons, one below the other */
+    label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+      position: relative;
+      font-size: 1rem;
+      padding-left: 36px;
+      user-select: none;
+      min-height: var(--radio-size);
+    }
+    label:last-of-type {
+      margin-bottom: 0;
+    }
+    input[type="radio"] {
+      opacity: 0;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--radio-size);
+      height: var(--radio-size);
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+    /* Custom radio visual */
+    label::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--radio-size);
+      height: var(--radio-size);
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #181818;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    input[type="radio"]:checked + span::before,
+    input[type="radio"]:checked ~ .checkmark {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px #ffd70044;
+      background: var(--primary-dark);
+    }
+    /* Custom dot for checked radio */
+    label::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    input[type="radio"]:checked + span::after,
+    input[type="radio"]:checked ~ .checkmark:after {
+      opacity: 1;
+    }
+    input[type="radio"]:checked ~ .checkmark:after {
+      opacity: 1;
+    }
+    /* Show dot only if checked */
+    input[type="radio"]:checked + span ~ label::after,
+    input[type="radio"]:checked ~ label::after {
+      opacity: 1;
+    }
+    /* Hide default checkmark if not using .checkmark span */
+    .checkmark {
+      display: none;
+    }
+    /* Button styles */
+    button {
+      background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+      border: none;
+      color: #181818;
+      padding: 10px 28px;
+      margin-top: 14px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0002;
+      transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+      display: block;
+    }
+    button:hover, button:focus {
+      background: linear-gradient(90deg, #b8912d 60%, #ffe066 100%);
+      color: #232323;
+      box-shadow: 0 4px 16px #0003;
+      outline: none;
+    }
+    .feedback {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 1rem;
+      min-height: 24px;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 1px 4px #0002;
+    }
+    .correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border-left: 5px solid #43e96e;
+    }
+    .incorrect {
+      background: var(--incorrect-bg);
+      color: var(--incorrect-text);
+      border-left: 5px solid #ff5e5e;
+    }
+    @media (max-width: 700px) {
+      body {
+        max-width: 98vw;
+        padding: 8vw 2vw 16vw 2vw;
+      }
+      section {
+        padding: 5vw 3vw 4vw 3vw;
+      }
+    }
+  </style>
+  <script>
+    function checkAnswer(questionId, correctAnswer) {
+      const radios = document.getElementsByName(questionId);
+      let selected = null;
+      for (const r of radios) {
+        if (r.checked) {
+          selected = r.value;
+          break;
+        }
+      }
+      const feedback = document.getElementById('feedback-' + questionId);
+      if (!selected) {
+        feedback.textContent = 'Por favor, selecione uma resposta.';
+        feedback.className = 'feedback incorrect';
+        return;
+      }
+      if (selected === correctAnswer) {
+        feedback.textContent = 'Resposta correta! 🎉';
+        feedback.className = 'feedback correct';
+      } else {
+        feedback.textContent = 'Resposta incorreta. Tente novamente.';
+        feedback.className = 'feedback incorrect';
+      }
+    }
+  </script>
+</head>
+<body>
+  <h1>EXERCÍCIOS DE W3.CSS</h1>
+
+  <section id="q1">
+    <div class="question">1. O que é W3.CSS?</div>
+    <label class="custom-radio"><input type="radio" name="q1" value="a" /> Uma biblioteca CSS responsiva criada pelo W3Schools<span class="checkmark"></span></label>
+    <label class="custom-radio"><input type="radio" name="q1" value="b" /> Um framework JavaScript</label>
+    <label class="custom-radio"><input type="radio" name="q1" value="c" /> Um banco de dados</label>
+    <label class="custom-radio"><input type="radio" name="q1" value="d" /> Uma linguagem de programação</label>
+    <button onclick="checkAnswer('q1', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q1"></div>
+  </section>
+
+  <section id="q2">
+    <div class="question">2. Qual a principal vantagem do W3.CSS?</div>
+    <label class="custom-radio"><input type="radio" name="q2" value="a" /> Fácil de usar e responsivo<span class="checkmark"></span></label>
+    <label class="custom-radio"><input type="radio" name="q2" value="b" /> Usa PHP para estilos</label>
+    <label class="custom-radio"><input type="radio" name="q2" value="c" /> Exige instalação complexa</label>
+    <label class="custom-radio"><input type="radio" name="q2" value="d" /> Não suporta layouts mobile</label>
+    <button onclick="checkAnswer('q2', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q2"></div>
+  </section>
+
+  <section id="q3">
+    <div class="question">3. Como se aplica uma classe W3.CSS para uma caixa com sombra?</div>
+    <label class="custom-radio"><input type="radio" name="q3" value="a" /> w3-card</label>
+    <label class="custom-radio"><input type="radio" name="q3" value="b" /> w3-shadow</label>
+    <label class="custom-radio"><input type="radio" name="q3" value="c" /> w3-box-shadow</label>
+    <label class="custom-radio"><input type="radio" name="q3" value="d" /> w3-border-shadow</label>
+    <button onclick="checkAnswer('q3', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q3"></div>
+  </section>
+
+  <section id="q4">
+    <div class="question">4. Qual classe W3.CSS cria um layout responsivo para telas pequenas?</div>
+    <label class="custom-radio"><input type="radio" name="q4" value="a" /> w3-responsive</label>
+    <label class="custom-radio"><input type="radio" name="q4" value="b" /> w3-mobile</label>
+    <label class="custom-radio"><input type="radio" name="q4" value="c" /> w3-small</label>
+    <label class="custom-radio"><input type="radio" name="q4" value="d" /> w3-hidden</label>
+    <button onclick="checkAnswer('q4', 'b')">Verificar</button>
+    <div class="feedback" id="feedback-q4"></div>
+  </section>
+
+  <section id="q5">
+    <div class="question">5. Como mudar a cor de fundo usando W3.CSS?</div>
+    <label class="custom-radio"><input type="radio" name="q5" value="a" /> w3-bg-colorname</label>
+    <label class="custom-radio"><input type="radio" name="q5" value="b" /> bg-colorname</label>
+    <label class="custom-radio"><input type="radio" name="q5" value="c" /> w3-color-bg</label>
+    <label class="custom-radio"><input type="radio" name="q5" value="d" /> w3-background-color</label>
+    <button onclick="checkAnswer('q5', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q5"></div>
+  </section>
+
+  <section id="q6">
+    <div class="question">6. Qual classe W3.CSS faz um botão parecer flutuante?</div>
+    <label class="custom-radio"><input type="radio" name="q6" value="a" /> w3-button-floating</label>
+    <label class="custom-radio"><input type="radio" name="q6" value="b" /> w3-float</label>
+    <label class="custom-radio"><input type="radio" name="q6" value="c" /> w3-float-button</label>
+    <label class="custom-radio"><input type="radio" name="q6" value="d" /> w3-button-float</label>
+    <button onclick="checkAnswer('q6', 'b')">Verificar</button>
+    <div class="feedback" id="feedback-q6"></div>
+  </section>
+
+  <section id="q7">
+    <div class="question">7. Qual classe W3.CSS é usada para esconder elementos em telas pequenas?</div>
+    <label class="custom-radio"><input type="radio" name="q7" value="a" /> w3-hide-small</label>
+    <label class="custom-radio"><input type="radio" name="q7" value="b" /> w3-hide-large</label>
+    <label class="custom-radio"><input type="radio" name="q7" value="c" /> w3-hide-medium</label>
+    <label class="custom-radio"><input type="radio" name="q7" value="d" /> w3-hide-mobile</label>
+    <button onclick="checkAnswer('q7', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q7"></div>
+  </section>
+
+  <section id="q8">
+    <div class="question">8. Como se cria uma barra de navegação com W3.CSS?</div>
+    <label class="custom-radio"><input type="radio" name="q8" value="a" /> Usando a classe w3-bar</label>
+    <label class="custom-radio"><input type="radio" name="q8" value="b" /> Usando a classe w3-nav</label>
+    <label class="custom-radio"><input type="radio" name="q8" value="c" /> Usando a classe w3-navbar</label>
+    <label class="custom-radio"><input type="radio" name="q8" value="d" /> Usando a classe w3-navigation</label>
+    <button onclick="checkAnswer('q8', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q8"></div>
+  </section>
+
+  <section id="q9">
+    <div class="question">9. Qual classe W3.CSS é usada para colocar imagens responsivas?</div>
+    <label class="custom-radio"><input type="radio" name="q9" value="a" /> w3-image</label>
+    <label class="custom-radio"><input type="radio" name="q9" value="b" /> w3-responsive</label>
+    <label class="custom-radio"><input type="radio" name="q9" value="c" /> w3-img-responsive</label>
+    <label class="custom-radio"><input type="radio" name="q9" value="d" /> w3-img</label>
+    <button onclick="checkAnswer('q9', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q9"></div>
+  </section>
+
+  <section id="q10">
+    <div class="question">10. Qual classe W3.CSS é usada para centralizar texto?</div>
+    <label class="custom-radio"><input type="radio" name="q10" value="a" /> w3-center</label>
+    <label class="custom-radio"><input type="radio" name="q10" value="b" /> w3-text-center</label>
+    <label class="custom-radio"><input type="radio" name="q10" value="c" /> w3-align-center</label>
+    <label class="custom-radio"><input type="radio" name="q10" value="d" /> w3-text-align-center</label>
+    <button onclick="checkAnswer('q10', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q10"></div>
+  </section>
+<button onclick="window.history.back()" style="display:block;margin:30px auto 0 auto;">Voltar</button>
+</body>
+</html>

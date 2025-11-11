@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil do Aluno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700&display=swap" rel="stylesheet">
+   <link rel="icon" type="image/jpeg" href="img/preto.png">
+  <style>
+        body {
+            background: linear-gradient(120deg, #181818 80%, #222 100%);
+            color: #fff;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            padding-top: 90px;
+            margin: 0;
+        }
+        .top-bar-fixed {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(24,24,24,0.98);
+            box-shadow: 0 2px 16px #0008;
+        }
+        #site-header {
+            text-align: center;
+            padding-top: 18px;
+            padding-bottom: 4px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        #site-header h1 a {
+            color: #f4f4f4;
+            font-family: 'Playfair Display', 'Montserrat', serif !important;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 900 !important;
+            text-shadow: 0 2px 12px #000, 0 0 8px #f8f8f8aa;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        #site-header h1 a:hover {
+            color: #fff;
+            text-shadow: 0 2px 16px #eceae6, 0 0 8px #fff;
+        }
+        .navbar.site-nav {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9;
+        }
+        .navbar-nav {
+            float: none;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+        }
+        .navbar-nav > li > a {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            background: transparent;
+            box-shadow: 0 0 0 #efeeea;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            position: relative;
+            text-decoration: none;
+            display: block;
+        }
+        .navbar-nav > li.active > a,
+        .navbar-nav > li > a:hover,
+        .navbar-nav > li > a:focus {
+            background: linear-gradient(90deg, #f6f6f5 60%, #0e0e0e 100%) !important;
+            color: #181818 !important;
+            box-shadow: 0 4px 24px #ffffffcc, 0 0 8px #1d1d1c99 !important;
+            border: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar-nav > li > a::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: -75%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(238, 232, 232, 0.15) 0%, rgba(18, 18, 18, 0) 100%);
+            transform: skewX(-20deg);
+            transition: left 0.5s;
+            pointer-events: none;
+        }
+        .navbar-nav > li > a:hover::after,
+        .navbar-nav > li.active > a::after {
+            left: 120%;
+        }
+        main {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-container {
+            background: #232323;
+            border-radius: 18px;
+            box-shadow: 0 4px 32px #0005;
+            padding: 40px 32px 32px 32px;
+            max-width: 380px;
+            width: 100%;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff2cc 60%, #181818 100%);
+            color: #181818;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 16px #fff2cc44, 0 0 0 #fff;
+            border: 3px solid #fff2cc;
+            transition: box-shadow 0.3s;
+            overflow: hidden;
+        }
+        .profile-avatar i {
+            color: #181818;
+            font-size: 2.5rem;
+        }
+        .profile-info {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        #profileName {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff2cc;
+            margin-bottom: 6px;
+        }
+        #profileEmail {
+            font-size: 1.05rem;
+            color: #e0e0e0;
+            word-break: break-all;
+        }
+        .logout-btn {
+            background: linear-gradient(90deg, #fff2cc 60%, #181818 100%);
+            color: #181818;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            padding: 12px 36px;
+            font-size: 1.1rem;
+            margin-top: 8px;
+            box-shadow: 0 4px 24px #fff2cc44;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+        }
+        .logout-btn:hover {
+            background: #fff2cc;
+            color: #181818;
+            box-shadow: 0 8px 32px #fff2cc99;
+        }
+        #profileError {
+            color: #fff2cc;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+        #site-footer {
+            background: #181818;
+            color: #fffdf6;
+            padding: 20px 0 10px 0;
+            border-top: 2px solid #1b1b1a;
+            box-shadow: 0 -2px 24px #43424144;
+            text-shadow: 0 1px 8px #000;
+            font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+            text-align: center;
+        }
+        #site-footer a {
+            color: #f6f6f5;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        #site-footer a:hover {
+            color: #fffefa;
+        }
+        @media (max-width: 767px) {
+            body {
+                padding-top: 60px;
+            }
+            #site-header h1 a {
+                font-size: 1.3rem;
+            }
+            .navbar-nav > li > a {
+                font-size: 1rem;
+                padding: 10px 10px;
+            }
+            .profile-container {
+                padding: 28px 10px 24px 10px;
+                max-width: 95vw;
+            }
+            .profile-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+     <div class="content-block" id="header" style="background: transparent; box-shadow: none; margin-bottom: 0; position: relative; overflow: hidden; min-height: 420px;">
+            <video id="bg-video" autoplay loop muted playsinline
+            style="position: fixed; top: 0; left: 0; min-width: 100vw; min-height: 100vh; width: auto; height: auto; z-index: -1; object-fit: cover;">
+            <source src="7534244-hd_1920_1080_25fps.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo em HTML5.
+            </video>
+          
+    <div class="top-bar-fixed">
+        <header id="site-header" class="clearfix">
+            <h1><a href="#">Pixels</a></h1>
+        </header>
+        <nav class="navbar site-nav" role="navigation">
+            <div class="navbar-header">
+             
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html"><i class="fa fa-home"></i> <span>Início</span></a></li>
+                    <li><a href="#portfolio"><i class="fa fa-graduation-cap"></i> Cursos</a></li>
+                    <li><a href="#about"><i class="fa fa-info-circle"></i> Sobre Nós</a></li>
+                    <li><a href="#testimonials"><i class="fa fa-users"></i> Avaliações</a></li>
+                    <li><a href="#contact"><i class="fa fa-phone-square"></i> Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <main>
+        <section class="profile-container">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fa fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h2 id="profileName">Carregando...</h2>
+                <p id="profileEmail"></p>
+            </div>
+            <div style="display: flex; justify-content: center; width: 100%;">
+                <button class="logout-btn" id="logoutBtn">Sair</button>
+            </div>
+            <div id="profileError"></div>
+        </section>
+    </main>
+    <footer id="site-footer">
+        &copy; 2024 Developer. Todos os direitos reservados.
+    </footer>
+
+    <!-- Firebase CDN -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCPx_Pb33DazodU-0ZoSiLWipO2VM3E0po",
+            authDomain: "novo-tcc.firebaseapp.com",
+            projectId: "novo-tcc",
+            storageBucket: "novo-tcc.appspot.com",
+            messagingSenderId: "117694819431",
+            appId: "1:117694819431:web:c02427119a75c85fa1f8c2",
+            measurementId: "G-7NP7MBJ5VJ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Verifica se o usuário está logado
+        onAuthStateChanged(auth, (user) => {
+            const profileName = document.getElementById("profileName");
+            const profileEmail = document.getElementById("profileEmail");
+            const avatar = document.getElementById("profileAvatar");
+            if (user) {
+                profileName.textContent = user.displayName || "Aluno";
+                profileEmail.textContent = user.email || "";
+                // Avatar com inicial do nome
+                if (user.displayName && user.displayName.length > 0) {
+                    avatar.textContent = user.displayName[0].toUpperCase();
+                } else {
+                    avatar.innerHTML = '<i class="fa fa-user"></i>';
+                }
+            } else {
+                // Não logado, redireciona para login
+                window.location.href = "login.html";
+            }
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").onclick = async () => {
+            try {
+                await signOut(auth);
+                localStorage.removeItem("userId");
+                window.location.href = "login.html";
+            } catch (error) {
+                const profileError = document.getElementById("profileError");
+                profileError.textContent = "Erro ao sair: " + error.message;
+                profileError.style.display = "block";
+            }
+        };
+    </script>
+    
+        

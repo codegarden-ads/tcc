@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Python</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,700|Open+Sans:400,700&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/jpeg" href="img/preto.png">
+    <style>
+        body {
+            background: #181818;
+            color: #fff;
+            font-family: 'Open Sans', Arial, sans-serif;
+            padding-top: 130px;
+        }
+        .top-bar-fixed {
+            position: fixed;
+            top: -12px; /* Subiu levemente a navbar */
+            left: 0;
+            width: 100vw;
+            background: #181818;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+            z-index: 1000;
+            padding-bottom: 0;
+            transition: all 0.4s cubic-bezier(.77,0,.18,1), transform 0.4s cubic-bezier(.77,0,.18,1);
+            will-change: transform;
+            margin-top: 0;
+        }
+        #site-header {
+            text-align: center;
+            padding-top: 40px;
+            padding-bottom: 10px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        #site-header h1 a {
+            color: #d4af37;
+            font-family: 'Oswald', 'Roboto Condensed', Arial, sans-serif;
+            font-size: 3.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        #site-header h1 a:hover {
+            color: #fff;
+        }
+        .navbar.site-nav {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9;
+        }
+        .navbar-nav {
+            float: none;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .navbar-nav > li > a {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: background 0.3s, color 0.3s;
+            background: transparent;
+        }
+        .navbar-nav > li.active > a,
+        .navbar-nav > li > a:hover,
+        .navbar-nav > li > a:focus {
+            background: #d4af37;
+            color: #181818;
+        }
+        @media (max-width: 767px) {
+            body {
+                padding-top: 90px;
+            }
+            .top-bar-fixed #site-header {
+                padding-top: 10px;
+            }
+            #site-header h1 a {
+                font-size: 2rem;
+            }
+            .navbar-nav > li > a {
+                font-size: 1rem;
+                padding: 10px 10px;
+            }
+        }
+        /* Estilo do conteúdo do carro */
+        .car-detail-container { max-width: 900px; margin: 40px auto; background: #222; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.18); padding: 32px; }
+        .car-detail-img { width: 100%; max-width: 420px; border-radius: 12px; border: 2px solid #d4af37; margin-bottom: 24px; }
+        .car-title { color: #d4af37; font-family: 'Oswald', Arial, sans-serif; font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+        .car-price { background: #d4af37; color: #181818; font-size: 1.7rem; border-radius: 20px; padding: 10px 32px; font-weight: 700; display: inline-block; margin-bottom: 24px; }
+        .car-specs { margin: 24px 0; }
+        .car-specs h3 { color: #d4af37; font-size: 1.3rem; margin-bottom: 12px; }
+        .car-specs ul { list-style: none; padding: 0; }
+        .car-specs li { margin-bottom: 8px; font-size: 1.1rem; }
+        .btn-back { background: #d4af37; color: #181818; border: none; border-radius: 30px; font-weight: 700; padding: 12px 38px; font-size: 1.1rem; margin-top: 20px; text-decoration: none; display: inline-block; transition: background 0.3s, color 0.3s; }
+        .btn-back:hover { background: #fff; color: #d4af37; }
+    </style>
+</head>
+<body>
+    <div class="top-bar-fixed wow fadeInDown">
+        <header id="site-header" class="clearfix">
+            <h1><a href="index.html">Pixels</a></h1>
+        </header>
+        <nav class="navbar site-nav" role="navigation">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <i class="fa fa-bars fa-2x"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html"><i class="fa fa-home"></i> <span>Início</span></a></li>
+                    <li><a href="index.html#portfolio"><i class="fa fa-car"></i> Cursos</a></li>
+                    <li><a href="index.html#about"><i class="fa fa-info-circle"></i> Sobre Nós</a></li>
+                    <li><a href="index.html#testimonials"><i class="fa fa-users"></i> Clientes</a></li>
+                    <li><a href="index.html#contact"><i class="fa fa-phone-square"></i> Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <div class="container" style="margin-top:40px;">
+        <div class="isotope portfolio-items" style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: center;">
+            <a href="ferrari-458.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215"
+                                src="https://www.youtube.com/embed/Jk4kuuwLThA"
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 1<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="porsche-911.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/p1jB2xQuXFU" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 2 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="bmw-m8.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/Q29XB7TIhBI" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 3 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="lamborghini-gallardo.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/QpEM1cRz1LQ" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 4<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="audi-rs6.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/i8MCRfA411M" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 5<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="audi-rs3.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/5gqpc-nCq7w" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 6<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="mercedes-g63.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/kYnPpUn8_kA" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 7 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="maserati.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/LvzbitCIURg" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 8 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="fiat500.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/o-1ciQ_I8-4" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 9 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="tiguan.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/7uVwpmuw4Yg" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 10 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="mustang.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/U0n7CZXGZGE" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 11 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="rx500.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/G-kUBX0U8IQ" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 12 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="gr.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/hx4RSG1EkHU" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs"> Aula 13 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="roma.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/3XbUhw1CcT8" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 14<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="revuelto.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/wm82gDsKN0E" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs"> Aula 15 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+<style>
+        .note-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #1e1e1e;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 0 24px #d4af3715;
+            color: #fff;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .note-container h2 {
+            color: #d4af37;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .note-container textarea {
+            width: 100%;
+            height: 250px;
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .note-container button {
+            margin-top: 16px;
+            background-color: #d4af37;
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .note-container button:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .note-container .status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+    <div class="note-container">
+        <h2>📝 Bloco de Anotações da Aula</h2>
+        <textarea id="bloco" placeholder="Escreva aqui suas anotações..."></textarea>
+        <button onclick="salvarAnotacoes()">💾 Salvar Anotações</button>
+        <div class="status" id="statusMsg"></div>
+    </div>
+    <script>
+        const textarea = document.getElementById('bloco');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Carrega as anotações salvas
+        window.onload = () => {
+            const textoSalvo = localStorage.getItem('anotacoesHTML');
+            if (textoSalvo) {
+                textarea.value = textoSalvo;
+                statusMsg.textContent = "Anotações carregadas com sucesso ✅";
+            }
+        }
+
+        // Salva as anotações
+        function salvarAnotacoes() {
+            const conteudo = textarea.value;
+            localStorage.setItem('anotacoesHTML', conteudo);
+            statusMsg.textContent = "Anotações salvas com sucesso ✔️";
+        }
+    </script>
+    <div style="display: flex; justify-content: center; margin: 40px 0;">
+    <a href="exer4.html" class="btn-back" style="font-size:1.18rem; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 2px 12px #d4af3720;">
+        <i class="fa fa-pencil-square-o" aria-hidden="true" style="color:#000000; font-size:1.4em;"></i>
+        Exercícios
+    </a>
+</div>
+    <div class="car-detail-container wow fadeInUp" style="margin-top:40px;">
+        <h2 class="car-title">Blocos base que TODO código em Python usa</h2>
+        <p>Python é uma linguagem simples e direta. Mesmo quem nunca programou consegue entender rapidinho. Aqui vão os blocos que você mais vai ver:</p>
+        <ul class="car-specs">
+            <li><b>#</b> → Comentário (não executa, só explica)</li>
+            <li><b>print()</b> → Mostra algo na tela</li>
+            <li><b>input()</b> → Pega algo do usuário</li>
+            <li><b>if, else, elif</b> → Condições</li>
+            <li><b>for, while</b> → Repetições</li>
+            <li><b>def</b> → Cria uma função</li>
+            <li><b>import</b> → Importa uma biblioteca</li>
+            <li><b>class</b> → Cria uma classe (orientado a objetos)</li>
+        </ul>
+        <h3>📦 Variáveis</h3>
+        <pre><code>nome = "Gian"
+    idade = 20
+    vivo = True
+    </code></pre>
+        <p><em>👉 Você não precisa dizer o tipo. Python descobre sozinho.</em></p>
+        <h3>🔤 Tipos de dados</h3>
+        <table class="table table-bordered" style="background:#222;color:#fff;">
+            <thead>
+                <tr><th>Tipo</th><th>Exemplo</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>str</td><td>"texto"</td></tr>
+                <tr><td>int</td><td>10</td></tr>
+                <tr><td>float</td><td>3.14</td></tr>
+                <tr><td>bool</td><td>True ou False</td></tr>
+                <tr><td>list</td><td>[1, 2, 3]</td></tr>
+                <tr><td>dict</td><td>{"nome": "Ana", "idade": 18}</td></tr>
+                <tr><td>tuple</td><td>(10, 20)</td></tr>
+                <tr><td>set</td><td>{1, 2, 3}</td></tr>
+                <tr><td>None</td><td>Valor vazio/null</td></tr>
+            </tbody>
+        </table>
+        <h3>🧮 Operadores básicos</h3>
+        <pre><code>+  # Soma
+    -  # Subtração
+    *  # Multiplicação
+    /  # Divisão
+    // # Divisão inteira
+    %  # Resto
+    ** # Potência
+
+    == # Igual
+    != # Diferente
+    >  <  >=  <=  # Comparações
+    and / or / not  # Lógico
+    </code></pre>
+        <h3>🧾 Entrada e saída</h3>
+        <pre><code>nome = input("Qual seu nome? ")
+    print("Olá,", nome)
+    </code></pre>
+        <h3>🎯 Condicionais</h3>
+        <pre><code>idade = 18
+
+    if idade >= 18:
+        print("Maior de idade")
+    elif idade == 17:
+        print("Quase lá!")
+    else:
+        print("Menor de idade")
+    </code></pre>
+        <h3>🔁 Laços (repetição)</h3>
+        <b>for</b>
+        <pre><code>for i in range(5):
+        print("Número:", i)
+    </code></pre>
+        <b>while</b>
+        <pre><code>x = 0
+    while x < 3:
+        print("x vale", x)
+        x += 1
+    </code></pre>
+        <h3>🧠 Funções</h3>
+        <pre><code>def saudacao(nome):
+        print("Olá,", nome)
+
+    saudacao("Lucas")
+    </code></pre>
+        <h3>📚 Listas (arrays)</h3>
+        <pre><code>frutas = ["maçã", "banana", "uva"]
+
+    print(frutas[0])     # maçã
+    frutas.append("laranja")
+    frutas.remove("banana")
+    </code></pre>
+        <h3>🧱 Dicionários (tipo objeto)</h3>
+        <pre><code>pessoa = {
+        "nome": "João",
+        "idade": 25
+    }
+
+    print(pessoa["nome"])
+    </code></pre>
+        <h3>🐍 Tuplas e Conjuntos</h3>
+        <pre><code>tupla = (1, 2, 3)     # não muda
+    conjunto = {1, 2, 3}  # sem repetições
+    </code></pre>
+        <h3>📦 Importando bibliotecas</h3>
+        <pre><code>import math
+    print(math.sqrt(25))  # raiz quadrada
+
+    import random
+    print(random.randint(1, 10))  # número aleatório
+    </code></pre>
+        <h3>⏱️ Exemplo com tudo junto</h3>
+        <pre><code>import random
+
+    nome = input("Qual seu nome? ")
+    print("Bem-vindo,", nome)
+
+    numero = random.randint(1, 10)
+    chute = int(input("Adivinhe o número de 1 a 10: "))
+
+    if chute == numero:
+        print("Acertou!")
+    else:
+        print("Errou! O número era", numero)
+    </code></pre>
+        <h3>🧰 Outras coisas úteis</h3>
+        <table class="table table-bordered" style="background:#222;color:#fff;">
+            <thead>
+                <tr><th>Comando</th><th>O que faz</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>len(lista)</td><td>Conta quantos itens tem</td></tr>
+                <tr><td>type(x)</td><td>Mostra o tipo do valor</td></tr>
+                <tr><td>str(), int(), float()</td><td>Converte tipo</td></tr>
+                <tr><td>enumerate(lista)</td><td>Usa índice + valor em for</td></tr>
+                <tr><td>range(início, fim)</td><td>Cria uma sequência de números</td></tr>
+                <tr><td>try...except</td><td>Lida com erros</td></tr>
+            </tbody>
+        </table>
+        <h3>💡 Extras bonitões</h3>
+        <b>f-strings (texto com variável dentro)</b>
+        <pre><code>nome = "Ana"
+    print(f"Olá, {nome}!")
+    </code></pre>
+        <b>Função lambda (função rápida)</b>
+        <pre><code>dobro = lambda x: x * 2
+    print(dobro(4))
+    </code></pre>
+    </div>
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    <script>
+        // Animação da navbar igual ao index.html
+        let lastScroll = 0;
+        const topBar = document.querySelector('.top-bar-fixed');
+        window.addEventListener('scroll', function() {
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll > lastScroll && currentScroll > 80) {
+                topBar.style.transform = 'translateY(-100%)';
+            } else {
+                topBar.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Pixels</title>
+    <!-- meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- stylesheet e fontes -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- google font -->
+    <link href='http://fonts.googleapis.com/css?family=Oswald:300,400' rel='stylesheet'>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=PT+Sans' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Roboto+Condensed:400,300' rel='stylesheet' type='text/css'>
+    <link href='http://fonts.googleapis.com/css?family=Oxygen:400,300' rel='stylesheet' type='text/css'>
+    <link href="http://fonts.googleapis.com/css?family=Rouge+Script" rel="stylesheet" type="text/css">
+    <link href='http://fonts.googleapis.com/css?family=Milonga' rel='stylesheet' type='text/css'>
+    <link rel="icon" type="image/jpeg" href="img/preto.png">
+    <style>
+        /* Cores premium: preto, dourado, branco e cinza escuro */
+        body {
+            background: linear-gradient(120deg, #181818 80%, #222 100%);
+            color: #fff;
+            font-family: 'Open Sans', Arial, sans-serif;
+            padding-top: 130px;
+        }
+        #site-header {
+            text-align: center;
+            padding-top: 40px;
+            padding-bottom: 10px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        #site-header h1 a {
+            color: #f4f4f4;
+            font-family: 'Oswald', 'Roboto Condensed', Arial, sans-serif;
+            font-size: 3.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            text-shadow: 0 2px 12px #000, 0 0 8px #f8f8f8aa;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        #site-header h1 a:hover {
+            color: #fff;
+            text-shadow: 0 2px 16px #eceae6, 0 0 8px #fff;
+        }
+        .navbar.site-nav {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9;
+        }
+        .navbar-nav {
+            float: none;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .navbar-nav > li > a {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            background: transparent;
+            box-shadow: 0 0 0 #efeeea;
+        }
+        .navbar-nav > li.active > a,
+        .navbar-nav > li > a:hover,
+        .navbar-nav > li > a:focus {
+            background: linear-gradient(90deg, #f6f6f5 60%, #0e0e0e 100%) !important;
+            color: #181818 !important;
+            box-shadow: 0 4px 24px #ffffffcc, 0 0 8px #1d1d1c99 !important;
+            border: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar-nav > li > a::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: -75%;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(238, 232, 232, 0.15) 0%, rgba(18, 18, 18, 0) 100%);
+            transform: skewX(-20deg);
+            transition: left 0.5s;
+            pointer-events: none;
+        }
+        .navbar-nav > li > a:hover::after,
+        .navbar-nav > li.active > a::after {
+            left: 120%;
+        }
+        .pro-name {
+            color: #eceae5;
+            font-family: 'Oswald', Arial, sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            margin-top: 40px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .tagline {
+            color: #edece9;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+        .btn-hire, .btn-view {
+            background: linear-gradient(90deg, #0d0d0c 60%, #fff2cc 100%);
+            color: #181818;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            padding: 12px 38px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            box-shadow: 0 2px 12px #f1f0efaa;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+        .btn-hire:hover, .btn-view:hover {
+            background: #fff2cc;
+            color: #f0eeea;
+            box-shadow: 0 4px 24px #0a0a09cc;
+        }
+        .content-block {
+            background: #222;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+        }
+        .block-heading h1 {
+            color: #ecebe8 !important;
+            font-family: 'Oswald', Arial, sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .block-heading h1::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #0f0f0e 60%, #fff2cc 100%);
+            margin: 16px auto 0 auto;
+            border-radius: 2px;
+        }
+        #portfolio .block-heading h1 {
+font-size: 2.5rem;
+}
+        .block-heading p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        /* Glassmorphism nos cards */
+.portfolio-items .effect-zoe,
+.portfolio-items .portfolio-item {
+    background: rgba(24, 24, 24, 0.65);
+    border-radius: 20px;
+    box-shadow: 0 8px 40px #d4af3722, 0 2px 16px #0008;
+    border: 2px solid #fcfcf9;
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.5s, border-color 0.5s, transform 0.5s, filter 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sombra dourada e efeito ao passar o mouse */
+.portfolio-items .portfolio-item:hover,
+.portfolio-items .effect-zoe:hover {
+    box-shadow: 0 16px 64px #f2f1efcc, 0 8px 32px #56555344;
+    border-color: #f3f2ee;
+    filter: brightness(1.12) saturate(1.15);
+    transform: translateY(-8px) scale(1.04) rotate(-1deg);
+}
+
+/* Brilho animado nos títulos dos carros */
+.portfolio-items h2 {
+    color: #fff;
+    font-size: 2.3rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px #f8f8f6cc, 0 0 8px #09090899;
+    position: relative;
+    overflow: hidden;
+}
+.portfolio-items h2 span {
+    color: #edece8;
+    position: relative;
+    animation: shine 2.5s infinite linear;
+}
+@keyframes shine {
+    0% { text-shadow: 0 0 8px #d7d6d3, 0 0 16px #3c3c3a; }
+    50% { text-shadow: 0 0 24px #f0f0ee, 0 0 32px #40403d; }
+    100% { text-shadow: 0 0 8px #e9e8e6, 0 0 16px #4d4c48; }
+}
+
+/* Botão premium com gradiente e brilho */
+.btn-hire, .btn-view {
+    background: linear-gradient(90deg, #f6f6f4 60%, #171716 100%);
+    color: #181818;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    padding: 14px 44px;
+    font-size: 1.2rem;
+    margin-top: 18px;
+    box-shadow: 0 4px 24px #585857aa;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s, filter 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.btn-hire:hover, .btn-view:hover {
+    background: linear-gradient(90deg, #f1f0ee 60%, #41403f 100%);
+    color: #141312;
+    box-shadow: 0 8px 32px #252524cc;
+    filter: brightness(1.08);
+}
+.btn-hire::after, .btn-view::after {
+    content: "";
+    position: absolute;
+    left: -60%;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.0) 100%);
+    transform: skewX(-20deg);
+    transition: left 0.7s;
+    pointer-events: none;
+}
+.btn-hire:hover::after, .btn-view:hover::after {
+    left: 120%;
+}
+
+/* Fade-in/fade-out com escala */
+.portfolio-items .element-item.grid {
+    opacity: 0;
+    transform: translateY(60px) scale(0.98);
+    transition:
+        opacity 0.35s cubic-bezier(.77,0,.18,1),
+        transform 0.35s cubic-bezier(.77,0,.18,1);
+    will-change: opacity, transform;
+}
+.portfolio-items .element-item.grid.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+        .portfolio-items .label-success,
+.portfolio-items span.label-success {
+    background: linear-gradient(90deg, #2b2a29 60%, #f4f3f1 100%) !important;
+    color: #181818 !important;
+    border: none !important;
+    box-shadow: 0 2px 12px #52525155 !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 10px 28px;
+    margin-right: 10px;
+    margin-top: 18px;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+.portfolio-items .label-success::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -40%;
+    width: 40%; height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.0) 100%);
+    transform: skewX(-20deg);
+    transition: left 0.7s;
+}
+.portfolio-items .label-success:hover::after {
+    left: 120%;
+}
+        .icon-links a {
+            color: #f1eeeb;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            transition: color 0.3s;
+        }
+        .icon-links a:hover {
+            color: #fff;
+        }
+        .numbersList h4, .numbersList span {
+            color: #f7f7f7;
+        }
+        .testimonial {
+            background: #181818;
+            border-radius: 10px;
+            border: 1px solid #52514e;
+            color: #fff;
+        }
+        .testimonial strong {
+            color: #f9f9f9;
+        }
+        .contact-form input, .contact-form textarea {
+            background: #222;
+            color: #fff;
+            border: 1px solid #4c4c4b;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .contact-form input[type="submit"] {
+            background: #e9e9e9;
+            color: #181818;
+            font-weight: 700;
+            border-radius: 30px;
+            border: none;
+            transition: background 0.3s, color 0.3s;
+        }
+        .contact-form input[type="submit"]:hover {
+            background: #fff;
+            color: #060606;
+        }
+        .contact-info p, .contact-info strong {
+            color: #fff;
+        }
+        .contact-info i {
+            color: #e2e1de;
+        }
+        .social-box a {
+            color: #f7f6f4;
+            font-size: 1.5rem;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        .social-box a:hover {
+            color: #fff;
+        }
+        #site-footer {
+            background: #181818;
+            color: #fffdf6;
+            padding: 20px 0 10px 0;
+            border-top: 2px solid #1b1b1a;
+            box-shadow: 0 -2px 24px #43424144;
+            text-shadow: 0 1px 8px #000;
+        }
+        #site-footer a {
+            color: #f6f6f5;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        #site-footer a:hover {
+            color: #fffefa;
+        }
+        /* Novo: fixa o topo (logo + menu) */
+        .top-bar-fixed {
+            position: fixed;
+            top: -12px;
+            left: 0;
+            width: 100vw;
+            background: rgba(24,24,24,0.98);
+            box-shadow: 0 4px 24px rgba(212,175,55,0.10), 0 2px 16px rgba(0,0,0,0.18);
+            z-index: 1000;
+            padding-bottom: 0;
+            transition: all 0.4s cubic-bezier(.77,0,.18,1), transform 0.4s cubic-bezier(.77,0,.18,1);
+            will-change: transform;
+            border-bottom: 2px solid #3e3d3a;
+        }
+        .top-bar-fixed #site-header {
+            padding-bottom: 0;
+            padding-top: 20px;
+        }
+        .top-bar-fixed .navbar.site-nav {
+            margin-top: 10px;
+        }
+        body {
+            padding-top: 130px; /* espaço para o topo fixo */
+        }
+        @media (max-width: 767px) {
+            body {
+                padding-top: 90px;
+            }
+            .top-bar-fixed #site-header {
+                padding-top: 10px;
+            }
+            #site-header h1 a {
+                font-size: 2rem;
+            }
+            .navbar-nav > li > a {
+                font-size: 1rem;
+                padding: 10px 10px;
+            }
+            .pro-name {
+                font-size: 1.5rem;
+            }
+        }
+        .top-bar-fixed.minimized {
+            padding-bottom: 0;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            background: #181818ee;
+            transition: all 0.4s cubic-bezier(.77,0,.18,1);
+            transform: translateY(-100%);
+        }
+        .top-bar-fixed.restored {
+            transform: translateY(0);
+        }
+        .top-bar-fixed.minimized #site-header {
+            padding-top: 6px;
+            padding-bottom: 0;
+            transition: padding 0.4s cubic-bezier(.77,0,.18,1);
+        }
+        .top-bar-fixed.minimized #site-header h1 a {
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            color: #ebebe9;
+            transition: font-size 0.4s cubic-bezier(.77,0,.18,1), color 0.4s;
+        }
+        .top-bar-fixed.minimized .navbar.site-nav {
+            margin-top: 0;
+            transition: margin 0.4s cubic-bezier(.77,0,.18,1);
+        }
+        .top-bar-fixed.minimized .navbar-nav > li > a {
+            font-size: 1rem;
+            padding: 6px 14px;
+            transition: font-size 0.4s, padding 0.4s;
+        }
+        #header {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px; /* ajuste conforme necessário */
+}
+#bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0;
+    object-fit: cover;
+    opacity: 0.35; /* ajuste a opacidade para melhor leitura do texto */
+    pointer-events: none;
+}
+#overlay-1, #overlay-1 .middle, #overlay-1 .container {
+    position: relative;
+    z-index: 2;
+}
+#header.content-block {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+#portfolio .block-heading h1 {
+    font-size: 2.5rem;
+}
+#numbers.parallax, #numbers {
+    background: #181818 !important;
+    background-image: none !important;
+}
+#numbers .overlay {
+    background: #181818 !important;
+    opacity: 1 !important;
+}
+#contact .overlay-3 {
+    background: linear-gradient(120deg, #181818 80%, #222 100%);
+    border-radius: 24px;
+    box-shadow: 0 8px 48px #d4af3722, 0 2px 16px #0008;
+    padding: 40px 0 30px 0;
+    border: 2px solid #f6f4ec;
+    position: relative;
+    overflow: hidden;
+}
+
+#contact .block-heading h1 {
+    color: #e3e2e0;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px #161615cc, 0 0 8px #f0f0ef99;
+    margin-bottom: 10px;
+}
+
+#contact .block-heading p {
+    color: #fafafa;
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    background: rgba(24,24,24,0.85);
+    border-radius: 18px;
+    padding: 32px 28px 24px 28px;
+    box-shadow: 0 4px 32px #d4af3722;
+    border: 1.5px solid #ffffff;
+    max-width: 420px;
+    margin: 0 auto 24px auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: rgba(34,34,34,0.95);
+    color: #fff;
+    border: 1.5px solid #2a2a29;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    padding: 12px 18px;
+    font-size: 1.08rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 8px #d4af3722;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #eeece9;
+    box-shadow: 0 0 12px #323131cc;
+    outline: none;
+}
+
+.contact-form input[type="submit"] {
+    background: linear-gradient(90deg, #eeeaea 60%, #040404 100%);
+    color: #181818;
+    font-weight: 700;
+    border-radius: 30px;
+    border: none;
+    padding: 12px 36px;
+    font-size: 1.15rem;
+    margin-top: 8px;
+    box-shadow: 0 4px 24px #414140aa;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+.contact-form input[type="submit"]:hover {
+    background: #e4e4e4;
+    color: #1b1b1a;
+    box-shadow: 0 8px 32px #5f5f5dcc;
+}
+
+.contact-info {
+    background: rgba(24,24,24,0.85);
+    border-radius: 18px;
+    padding: 32px 28px 24px 28px;
+    box-shadow: 0 4px 32px #d4af3722;
+    border: 1.5px solid #72726f;
+    margin-bottom: 24px;
+}
+
+.contact-info p, .contact-info strong {
+    color: #f3f1ed;
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+}
+
+.contact-info i {
+    color: #fffefc;
+    font-size: 1.3rem;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.social-box {
+    margin-top: 18px;
+    text-align: left;
+}
+.social-box a {
+    color: #f0eee9;
+    font-size: 1.7rem;
+    margin: 0 10px;
+    transition: color 0.3s, transform 0.3s;
+}
+.social-box a:hover {
+    color: #f3f2f2;
+    transform: scale(1.18) rotate(-6deg);
+}
+
+/* Responsivo */
+@media (max-width: 991px) {
+    #contact .contact-form, #contact .contact-info {
+        max-width: 100%;
+        margin-bottom: 24px;
+    }
+}
+        /* Cursor customizado */
+.cursor-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 24px;      /* antes: 36px */
+    height: 24px;     /* antes: 36px */
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.18s cubic-bezier(.4,2,.6,1), border-color 0.18s, box-shadow 0.18s;
+    mix-blend-mode: difference;
+    box-shadow: 0 0 16px #72717166, 0 0 4px #ffffff66;
+}
+
+.cursor-custom.cursor-hover {
+    transform: scale(1.5);
+    border-color: #edeceb;
+    box-shadow: 0 0 32px #f2f1f0cc, 0 0 8px #58575799;
+}
+
+.cursor-custom.cursor-img-hover {
+    transform: scale(2) rotate(8deg);
+    border-color: #faf9f8;
+    box-shadow: 0 0 48px #e1e0ddcc, 0 0 16px #fff2cc99;
+}
+body {
+    cursor: none !important;
+}
+*,
+*:hover,
+*:active,
+*:focus {
+    cursor: none !important;
+}
+
+/* Importação de fontes premium */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+/* Troca global das fontes */
+body {
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+}
+
+#site-header h1 a,
+.pro-name,
+.block-heading h1,
+#portfolio .block-heading h1 {
+    font-family: 'Playfair Display', 'Montserrat', serif !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px;
+}
+
+.navbar-nav > li > a,
+.btn-hire, .btn-view,
+.portfolio-items h2,
+.block-heading p,
+.tagline,
+.numbersList h4, .numbersList span,
+.testimonial,
+.contact-form input, .contact-form textarea,
+#site-footer,
+#site-footer a {
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif !important;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* Destaque para títulos e preços */
+.portfolio-items .label-success,
+.portfolio-items span.label-success {
+    font-family: 'Playfair Display', 'Montserrat', serif !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Animações premium e suaves */
+a,
+.btn,
+.navbar-nav > li > a,
+.portfolio-items .portfolio-item,
+.portfolio-items .effect-zoe,
+.cursor-custom,
+.cursor-custom.cursor-hover,
+.cursor-custom.cursor-img-hover {
+    transition:
+        background 0.5s cubic-bezier(.77,0,.18,1),
+        color 0.5s cubic-bezier(.77,0,.18,1),
+        box-shadow 0.5s cubic-bezier(.77,0,.18,1),
+        border-color 0.5s cubic-bezier(.77,0,.18,1),
+        transform 0.5s cubic-bezier(.77,0,.18,1),
+        filter 0.5s cubic-bezier(.77,0,.18,1);
+}
+
+.navbar-nav > li > a::after,
+.portfolio-items .label-success::after {
+    transition: left 0.7s cubic-bezier(.77,0,.18,1);
+}
+
+.btn-hire, .btn-view {
+    transition:
+        background 0.5s cubic-bezier(.77,0,.18,1),
+        color 0.5s cubic-bezier(.77,0,.18,1),
+        box-shadow 0.5s cubic-bezier(.77,0,.18,1),
+        transform 0.5s cubic-bezier(.77,0,.18,1);
+}
+
+.portfolio-items .portfolio-item,
+.portfolio-items .effect-zoe {
+    transition:
+        box-shadow 0.5s cubic-bezier(.77,0,.18,1),
+        border-color 0.5s cubic-bezier(.77,0,.18,1),
+        transform 0.5s cubic-bezier(.77,0,.18,1),
+        filter 0.5s cubic-bezier(.77,0,.18,1);
+}
+
+.portfolio-items .portfolio-item:hover,
+.portfolio-items .effect-zoe:hover {
+    filter: brightness(1.08) saturate(1.1);
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 48px #d4af37cc, 0 8px 32px #fff2cc44;
+}
+
+.btn-hire:hover, .btn-view:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 32px #d4af37cc;
+}
+
+.cursor-custom {
+    transition:
+        transform 0.35s cubic-bezier(.77,0,.18,1),
+        border-color 0.35s cubic-bezier(.77,0,.18,1),
+        box-shadow 0.35s cubic-bezier(.77,0,.18,1);
+}
+
+.cursor-custom.cursor-hover {
+    transform: scale(1.6);
+    border-color: #d4af37;
+    box-shadow: 0 0 40px #d4af37cc, 0 0 12px #fff2cc99;
+}
+
+.cursor-custom.cursor-img-hover {
+    transform: scale(2.2) rotate(10deg);
+    border-color: #d4af37;
+    box-shadow: 0 0 60px #d4af37cc, 0 0 24px #fff2cc99;
+}
+
+/* Suaviza o menu fixo */
+.top-bar-fixed,
+.top-bar-fixed.minimized,
+.top-bar-fixed.restored {
+    transition: all 0.6s cubic-bezier(.77,0,.18,1), transform 0.6s cubic-bezier(.77,0,.18,1);
+}
+
+/* Suaviza o hover dos ícones sociais */
+.social-box a {
+    transition: color 0.4s cubic-bezier(.77,0,.18,1), transform 0.4s cubic-bezier(.77,0,.18,1);
+}
+.social-box a:hover {
+    transform: scale(1.15) rotate(-3deg);
+}
+
+/* Suaviza o hover dos cards de depoimento */
+.testimonial {
+    transition: box-shadow 0.5s cubic-bezier(.77,0,.18,1), transform 0.5s cubic-bezier(.77,0,.18,1);
+}
+.testimonial:hover {
+    box-shadow: 0 8px 32px #d4af37cc, 0 4px 16px #fff2cc44;
+    transform: translateY(-4px) scale(1.03);
+}
+    </style>
+</head>
+<body>
+    <div class="top-bar-fixed">
+        <header id="site-header" class="clearfix">
+            <h1><a href="#">Pixels</a></h1>
+        </header>
+        <nav class="navbar site-nav" role="navigation">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <i class="fa fa-bars fa-2x"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li>
+                        <a href="#header">
+                            <!-- Ícone customizado: estrela premium (Início) -->
+                            <span style="display:inline-block; width:1.5em; height:1.5em; vertical-align:middle;">
+                                <svg viewBox="0 0 32 32" width="1.5em" height="1.5em" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="16,3 20,12 30,12 22,18 25,28 16,22 7,28 10,18 2,12 12,12"
+                                        fill="#fff2cc" stroke="#d4af37" stroke-width="2" />
+                                </svg>
+                            </span>
+                            <span>Início</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="jogos.html">
+                            <!-- Ícone customizado: controle de videogame (Jogos) -->
+                            <span style="display:inline-block; width:1.5em; height:1.5em; vertical-align:middle;">
+                                <svg viewBox="0 0 32 32" width="1.5em" height="1.5em" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="12" width="24" height="10" rx="5" fill="#fff2cc" stroke="#181818" stroke-width="2"/>
+                                    <circle cx="10" cy="17" r="2" fill="#d4af37"/>
+                                    <circle cx="22" cy="17" r="2" fill="#d4af37"/>
+                                    <rect x="8.5" y="15.5" width="3" height="3" rx="1" fill="#181818"/>
+                                    <rect x="20.5" y="15.5" width="3" height="3" rx="1" fill="#181818"/>
+                                    <rect x="15" y="14" width="2" height="6" rx="1" fill="#181818"/>
+                                </svg>
+                            </span>
+                            <span>Jogos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#about">
+                            <!-- Ícone customizado: livro/código aberto (Cursos) -->
+                            <span style="display:inline-block; width:1.5em; height:1.5em; vertical-align:middle;">
+                                <svg viewBox="0 0 32 32" width="1.5em" height="1.5em" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="5" y="7" width="22" height="18" rx="3" fill="#fff2cc" stroke="#d4af37" stroke-width="2"/>
+                                    <path d="M11 11h10M11 15h10M11 19h6" stroke="#181818" stroke-width="1.5" stroke-linecap="round"/>
+                                    <rect x="7" y="9" width="3" height="14" rx="1" fill="#d4af37"/>
+                                </svg>
+                            </span>
+                            <span>Cursos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="codigo.html" style="display: flex; align-items: center; gap: 10px;">
+                            <span style="display: inline-block; width: 1.5em; height: 1.5em; vertical-align: middle;">
+                                <!-- SVG customizado: terminal/code runner -->
+                                <svg viewBox="0 0 28 28" width="1.5em" height="1.5em" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="24" height="18" rx="3.5" fill="#fff2cc" stroke="#181818" stroke-width="1.5"/>
+                                    <rect x="4.5" y="8" width="19" height="11" rx="2" fill="#181818" stroke="#d4af37" stroke-width="1"/>
+                                    <path d="M9 13l2 2-2 2" stroke="#fff2cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="17" y="14" width="3" height="2" rx="1" fill="#fff2cc"/>
+                                </svg>
+                            </span>
+                            <span>Executar Códigos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact">
+                            <!-- Ícone customizado: telefone moderno com chat (Contato) -->
+                            <span style="display:inline-block; width:1.5em; height:1.5em; vertical-align:middle;">
+                                <svg viewBox="0 0 32 32" width="1.5em" height="1.5em" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Balão de chat -->
+                                    <path d="M7 22c-2-2-3-4.5-3-7.5C4 8.5 9.5 4 16 4s12 4.5 12 10.5S22.5 25 16 25c-1.2 0-2.4-.1-3.5-.4L7 28l1.7-5.1z"
+                                          fill="#fff2cc" stroke="#d4af37" stroke-width="2"/>
+                                    <!-- Telefone estilizado -->
+                                    <rect x="20" y="10" width="6" height="10" rx="2" fill="#fff" stroke="#d4af37" stroke-width="1.2"/>
+                                    <rect x="22" y="12" width="2" height="6" rx="1" fill="#d4af37"/>
+                                    <!-- Pontos de chat -->
+                                    <circle cx="13" cy="15" r="1" fill="#d4af37"/>
+                                    <circle cx="16" cy="15" r="1" fill="#d4af37"/>
+                                    <circle cx="19" cy="15" r="1" fill="#d4af37"/>
+                                </svg>
+                            </span>
+                            <span>Contato</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <!-- Menu lateral fixo à direita -->
+    <style>
+    .sidebar-menu {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        left: auto;
+        transform: translateY(-50%);
+        z-index: 1200;
+        background: rgba(24,24,24,0.98);
+        border-top-left-radius: 18px;
+        border-bottom-left-radius: 18px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        box-shadow: -2px 4px 24px #0005;
+        padding: 18px 0 18px 0;
+        width: 62px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        transition: width 0.3s;
+    }
+    .sidebar-menu:hover,
+    .sidebar-menu:focus-within {
+        width: 180px;
+    }
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.18rem;
+        padding: 10px 16px 10px 14px;
+        border-radius: 0 30px 30px 0;
+        transition: background 0.3s, color 0.3s, padding 0.3s;
+        white-space: nowrap;
+        min-width: 0;
+        overflow: hidden;
+    }
+    .sidebar-menu a .sidebar-label {
+        opacity: 0;
+        max-width: 0;
+        transition: opacity 0.3s, max-width 0.3s;
+        font-size: 1.08rem;
+        color: #fff;
+    }
+    .sidebar-menu:hover a .sidebar-label,
+    .sidebar-menu:focus-within a .sidebar-label {
+        opacity: 1;
+        max-width: 120px;
+        margin-left: 2px;
+    }
+    .sidebar-menu a.active,
+    .sidebar-menu a:hover {
+        background: linear-gradient(90deg, #181818 0%, #fff2cc 100%);
+        color: #181818;
+    }
+    .sidebar-menu a .fa {
+        font-size: 1.4em;
+        min-width: 24px;
+        text-align: center;
+    }
+    @media (max-width: 767px) {
+        .sidebar-menu {
+            top: auto;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            width: 100vw;
+            height: 54px;
+            flex-direction: row;
+            border-radius: 0;
+            box-shadow: 0 -2px 24px #0005;
+            padding: 0 8px;
+            transform: none;
+            justify-content: center;
+        }
+        .sidebar-menu a {
+            border-radius: 30px;
+            padding: 8px 10px;
+            font-size: 1rem;
+        }
+        .sidebar-menu:hover,
+        .sidebar-menu:focus-within {
+            width: 100vw;
+        }
+        .sidebar-menu a .sidebar-label {
+            display: none;
+        }
+    }
+    </style>
+    <nav class="sidebar-menu" aria-label="Menu lateral">
+        <a href="perfil.html" class="sidebar-link" title="Início">
+            <!-- SVG ícone de perfil (user/avatar) -->
+            <span style="display:inline-block; width:1.5em; height:1.5em; vertical-align:middle;">
+                <svg viewBox="0 0 24 24" fill="none" width="1.5em" height="1.5em" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="4" fill="#fff2cc" stroke="#181818" stroke-width="1.5"/>
+                    <path d="M4 19c0-2.8 3.6-5 8-5s8 2.2 8 5" fill="#fff" stroke="#181818" stroke-width="1.5"/>
+                </svg>
+            </span>
+            <span class="sidebar-label">Perfil</span>
+        </a>
+    </nav>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        function updateSidebarActive() {
+            var hash = window.location.hash;
+            document.querySelectorAll('.sidebar-menu a').forEach(function(a) {
+                a.classList.remove('active');
+                if (hash && a.getAttribute('href') === hash) {
+                    a.classList.add('active');
+                }
+            });
+        }
+        updateSidebarActive();
+        window.addEventListener('hashchange', updateSidebarActive);
+        document.querySelectorAll('.sidebar-menu a').forEach(function(a) {
+            a.addEventListener('click', function() {
+                setTimeout(updateSidebarActive, 10);
+            });
+        });
+    });
+    </script>
+    <!-- Remova o header e nav duplicados do bloco #header -->
+    <div class="content-block" id="header" style="background: transparent; box-shadow: none; margin-bottom: 0; position: relative, overflow: hidden, min-height: 420px;">
+        <video id="bg-video" autoplay loop muted playsinline>
+            <source src="7534244-hd_1920_1080_25fps.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo em HTML5.
+        </video>
+        <div id="overlay-1">
+            <div class="middle text-center clearfix">
+                <div class="container">
+                    <h1 class="pro-name">Comece hoje sua jornada como programador</h1>
+                    <p class="tagline">Aprenda programação do zero, no seu ritmo, de onde estiver.</p>
+                    <div class="skills"></div>
+                    <a href="perfil.html" class="btn btn-lg btn-hire wow animated zoomIn">Começar Agora </a>
+                </div>
+            </div>
+            <div class="bottom text-center">
+                <a href="#portfolio"><i class="fa fa-angle-down fa-3x pulse"></i></a>
+            </div>
+        </div>
+    </div>  <!-- content-block -->
+
+    <div class="content-block text-center" id="portfolio">
+        <header class="block-heading cleafix">
+            <h1>Nossos Cursos</h1>
+            <p>Confira</p>
+        </header>
+
+    <div class="isotope portfolio-items" style="display: flex; flex-wrap: wrap; gap: 40px 32px; justify-content: center;">
+        <!-- Cursos lado a lado em grid flexível -->
+        <a href="ferrari-458.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-html" style="font-size: 3rem; color: #e44d26; display: inline-block;">
+                        <i class="fa fa-html5" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">HTML</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>  
+            </div>
+        </a>
+        <style>
+            /* Animação para o ícone HTML5 */
+            .icon-animate-html {
+                animation: html5-bounce 1.4s infinite cubic-bezier(.77,0,.18,1);
+                will-change: transform, filter;
+                filter: drop-shadow(0 0 8px #e44d2644);
+            }
+            @keyframes html5-bounce {
+                0%   { transform: scale(1) rotate(0deg);}
+                10%  { transform: scale(1.18) rotate(-8deg);}
+                20%  { transform: scale(1.08) rotate(6deg);}
+                30%  { transform: scale(1.12) rotate(-4deg);}
+                40%  { transform: scale(1.04) rotate(2deg);}
+                50%  { transform: scale(1.15) rotate(0deg);}
+                60%  { transform: scale(1.08) rotate(4deg);}
+                70%  { transform: scale(1.12) rotate(-2deg);}
+                80%  { transform: scale(1.06) rotate(2deg);}
+                90%  { transform: scale(1.1) rotate(-1deg);}
+                100% { transform: scale(1) rotate(0deg);}
+            }
+            /* Pausa animação ao passar mouse para dar feedback */
+            .icon-animate-html:hover {
+                animation-play-state: paused;
+                filter: drop-shadow(0 0 16px #e44d26cc) brightness(1.2);
+                transition: filter 0.3s;
+            }
+        </style>
+        <a href="porsche-911.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-css" style="font-size: 3rem; color: #2965f1; display: inline-block;">
+                        <i class="fa fa-css3" aria-hidden="true"></i>
+                    </span>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">CSS</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="bmw-m8.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-js" style="font-size: 3rem; color: #f7df1e; display: inline-block;">
+                        <i class="fa fa-jsfiddle" aria-hidden="true"></i>
+                    </span>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">JavaScript</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="lamborghini-gallardo.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-python" style="font-size: 3rem; color: #3776ab; display: inline-block;">
+                        <!-- Python SVG Icon -->
+                        <svg viewBox="0 0 48 48" width="1em" height="1em" style="vertical-align:middle;" xmlns="http://www.w3.org/2000/svg">
+                            <linearGradient id="python-a" x1="9.5" x2="38.5" y1="8" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#387eb8"/>
+                                <stop offset="1" stop-color="#366994"/>
+                            </linearGradient>
+                            <linearGradient id="python-b" x1="9.5" x2="38.5" y1="8" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#ffe052"/>
+                                <stop offset="1" stop-color="#ffc331"/>
+                            </linearGradient>
+                            <path fill="url(#python-a)" d="M24 4c-6.6 0-12 5.4-12 12v4h12v2H8c-2.2 0-4 1.8-4 4v8c0 2.2 1.8 4 4 4h4v-4c0-6.6 5.4-12 12-12h8V8c0-2.2-1.8-4-4-4h-8zm-6 5a2 2 0 110 4 2 2 0 010-4z"/>
+                            <path fill="url(#python-b)" d="M24 44c6.6 0 12-5.4 12-12v-4H24v-2h16c2.2 0 4-1.8 4-4v-8c0-2.2-1.8-4-4-4h-4v4c0 6.6-5.4 12-12 12h-8v8c0 2.2 1.8 4 4 4h8zm6-5a2 2 0 110-4 2 2 0 010 4z"/>
+                        </svg>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">Python</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="audi-rs6.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-sql" style="font-size: 3rem; color: #00758f; display: inline-block;">
+                        <i class="fa fa-database" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">SQL</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="audi-rs3.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-php" style="font-size: 3rem; color: #777bb4; display: inline-block;">
+                        <i class="fa fa-code" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">PHP</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="mercedes-g63.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-cpp" style="font-size: 3rem; color: #00599c; display: inline-block;">
+                        <i class="fa fa-cube" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">C++</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="maserati.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-java" style="font-size: 3rem; color: #5382a1; display: inline-block;">
+                        <i class="fa fa-coffee" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">Java</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="fiat500.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-json" style="font-size: 3rem; color: #cb3837; display: inline-block;">
+                        <i class="fa fa-file-code-o" aria-hidden="true"></i>
+                    </span>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">JSON</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="tiguan.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-w3css" style="font-size: 3rem; color: #009688; display: inline-block;">
+                        <i class="fa fa-css3" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">W3.CSS</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="mustang.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-jquery" style="font-size: 3rem; color: #0769ad; display: inline-block;">
+                        <i class="fa fa-code" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">jQuery</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="rx500.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-django" style="font-size: 3rem; color: #092e20; display: inline-block;">
+                        <i class="fa fa-leaf" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">Django</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="gr.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-csharp" style="font-size: 3rem; color: #68217a; display: inline-block;">
+                        <i class="fa fa-code" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">C#</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="roma.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-c" style="font-size: 3rem; color: #555; display: inline-block;">
+                        <i class="fa fa-copyright" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">C</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <a href="revuelto.html" class="car-link" style="flex: 1 1 200px; max-width: 200px; min-width: 200px; display: block; margin: 0 12px 24px 12px;">
+            <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s" style="height: 200px; width: 200px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <div class="effect-zoe" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span class="icon-animate-react" style="font-size: 3rem; color: #61dafb; display: inline-block;">
+                        <i class="fa fa-refresh" aria-hidden="true"></i>
+                    </span>
+                    <h2 class="hidden-xs" style="margin: 10px 0 0 0; text-align: center; font-size: 1.3rem;">React</h2>
+                    <p class="icon-links" style="margin-top: 10px; text-align: center;">
+                        <span class="label label-primary">Gratuito</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+        <style>
+        /* Animações para cada ícone de curso */
+        .icon-animate-css {
+            animation: css-spin 2.2s linear infinite;
+        }
+        @keyframes css-spin {
+            0% { transform: rotate(0deg) scale(1);}
+            60% { transform: rotate(360deg) scale(1.15);}
+            100% { transform: rotate(720deg) scale(1);}
+        }
+        .icon-animate-js {
+            animation: js-bounce 1.6s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes js-bounce {
+            0%,100% { transform: scale(1);}
+            20% { transform: scale(1.18) rotate(-8deg);}
+            40% { transform: scale(1.08) rotate(6deg);}
+            60% { transform: scale(1.15) rotate(-4deg);}
+            80% { transform: scale(1.04) rotate(2deg);}
+        }
+        .icon-animate-python {
+            animation: python-wave 2.1s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes python-wave {
+            0%,100% { transform: rotate(0deg);}
+            20% { transform: rotate(-12deg);}
+            40% { transform: rotate(12deg);}
+            60% { transform: rotate(-8deg);}
+            80% { transform: rotate(8deg);}
+        }
+        .icon-animate-sql {
+            animation: sql-pulse 1.8s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes sql-pulse {
+            0%,100% { transform: scale(1);}
+            50% { transform: scale(1.18);}
+        }
+        .icon-animate-php {
+            animation: php-float 2.2s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes php-float {
+            0%,100% { transform: translateY(0);}
+            20% { transform: translateY(-8px);}
+            40% { transform: translateY(4px);}
+            60% { transform: translateY(-4px);}
+            80% { transform: translateY(2px);}
+        }
+        .icon-animate-cpp {
+            animation: cpp-rotate 2.5s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes cpp-rotate {
+            0%,100% { transform: rotate(0deg);}
+            50% { transform: rotate(18deg);}
+        }
+        .icon-animate-java {
+            animation: java-steam 2.3s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes java-steam {
+            0%,100% { filter: drop-shadow(0 0 0 #fff);}
+            50% { filter: drop-shadow(0 -8px 16px #fff2cc);}
+        }
+        .icon-animate-json {
+            animation: json-shake 1.7s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes json-shake {
+            0%,100% { transform: translateX(0);}
+            20% { transform: translateX(-4px);}
+            40% { transform: translateX(4px);}
+            60% { transform: translateX(-2px);}
+            80% { transform: translateX(2px);}
+        }
+        .icon-animate-w3css {
+            animation: w3css-bounce 1.9s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes w3css-bounce {
+            0%,100% { transform: scale(1);}
+            50% { transform: scale(1.13);}
+        }
+        .icon-animate-jquery {
+            animation: jquery-fade 2.2s infinite cubic-bezier(.77,0,.18,1);
+            opacity: 1;
+        }
+        @keyframes jquery-fade {
+            0%,100% { opacity: 1;}
+            50% { opacity: 0.5;}
+        }
+        .icon-animate-django {
+            animation: django-grow 2.1s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes django-grow {
+            0%,100% { transform: scale(1);}
+            50% { transform: scale(1.22);}
+        }
+        .icon-animate-csharp {
+            animation: csharp-tilt 2.3s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes csharp-tilt {
+            0%,100% { transform: rotate(0deg);}
+            25% { transform: rotate(-8deg);}
+            75% { transform: rotate(8deg);}
+        }
+        .icon-animate-c {
+            animation: c-blink 1.5s infinite cubic-bezier(.77,0,.18,1);
+        }
+        @keyframes c-blink {
+            0%,100% { opacity: 1;}
+            50% { opacity: 0.5;}
+        }
+        .icon-animate-react {
+            animation: react-spin 2.5s linear infinite;
+        }
+        @keyframes react-spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+        /* Pausa animação ao passar mouse */
+        [class^="icon-animate-"]:hover {
+            animation-play-state: paused;
+            filter: drop-shadow(0 0 16px #fff2cc) brightness(1.2);
+            transition: filter 0.3s;
+        }
+        </style>
+        <br>
+        </div>
+        <div style="width:100%; display:flex; justify-content:center; margin: 32px 0;"></div>
+            <a href="#contact" class="btn btn-lg btn-view" style="display:inline-flex; align-items:center; gap:10px; font-size:1.18rem; padding:16px 44px;">
+                <span class="icon-tire-duvidas" style="display:inline-block; font-size:1.3em; color:#181818; margin-right:6px;">
+                    <i class="fa fa-question-circle"></i>
+                </span>
+                
+                <span>Tire Suas Dúvidas</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="content-block text-center" id="about" style="background: linear-gradient(135deg, #181818 0%, #222 100%); border-radius: 32px; box-shadow: 0 8px 48px #d4af3722, 0 2px 16px #0008; border: 2.5px solid #ffffff; margin-bottom: 48px; padding: 0;">
+        <header class="block-heading cleafix" style="padding-top: 48px;">
+            <h1 style="color: #353433; font-size: 2.8rem; letter-spacing: 2px; text-shadow: 0 2px 24px #504d4dcc, 0 0 12px #fff;"> Pixels</h1>
+            <p style="color: #f8f8f8; font-size: 1.25rem; margin-bottom: 32px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <strong>Nós somos a Pixels</strong>  um grupo de estudantes apaixonados por tecnologia que decidiu transformar aprendizado em oportunidade. Criamos este curso de programação do zero pensando em quem, assim como a gente, queria aprender a programar, mas não sabia por onde começar.
+
+Nosso objetivo é mostrar que qualquer pessoa pode aprender programação, mesmo sem experiência, usando apenas um computador e acesso à internet. Tudo isso de forma simples, prática e no seu tempo.
+
+
+            </p>
+        </header>
+        <div class="container" style="padding-bottom: 48px;">
+            <div class="row" style="margin-bottom: 32px;">
+            <div class="col-md-4 wow fadeInLeft" style="margin-bottom: 24px;">
+                <div style="background: rgba(24,24,24,0.92); border-radius: 18px; padding: 32px 24px; box-shadow: 0 4px 32px #d4af3722; border: 2px solid #edece6;">
+                <i class="fa fa-diamond" style="font-size: 2.5rem; color: #fefefe; margin-bottom: 16px;"></i>
+                <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 12px;">Exclusividade & Procedência</h3>
+                <p style="color: #ffffff;">Na Pixels, cada aula foi feita com carinho e pensando em quem está começando. Todo o conteúdo é original, testado por alunos reais e feito por quem entende as dificuldades de quem está iniciando. Nada de copiar e colar: aqui você aprende com material feito sob medida pra você.</p>
+                </div>
+            </div>
+            <div class="col-md-4 wow fadeInUp" style="margin-bottom: 24px;">
+                <div style="background: rgba(24,24,24,0.92); border-radius: 18px; padding: 32px 24px; box-shadow: 0 4px 32px #d4af3722; border: 2px solid #f8f8f8;">
+                <i class="fa fa-comments" style="font-size: 2.5rem; color: #f8f8f8; margin-bottom: 16px;"></i>
+                <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 12px;">Atendimento </h3>
+                <p style="color: #ffffff;">Tem dúvida? Chama a gente! Nosso suporte é de aluno pra aluno, com tutores que falam a mesma língua que você e estão aqui pra te ajudar a entender de verdade. Pode perguntar à vontade — aqui ninguém fica sem resposta.</p>
+                </div>
+            </div>
+            <div class="col-md-4 wow fadeInRight" style="margin-bottom: 24px;">
+                <div style="background: rgba(24,24,24,0.92); border-radius: 18px; padding: 32px 24px; box-shadow: 0 4px 32px #d4af3722; border: 2px solid #f8f7f4;">
+                <i class="fa fa-shield" style="font-size: 2.5rem; color: #ffffff; margin-bottom: 16px;"></i>
+                <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 12px;">Garantia </h3>
+                <p style="color: #ffffff;">Você não vai sair do curso sem aprender. Garantimos conteúdo de qualidade, exercícios práticos e todo o suporte necessário pra você chegar até o fim. Não gostou? Conta pra gente — a gente escuta, melhora e resolve.</p>
+                </div>
+            </div>
+            </div>
+            <div class="row" style="margin-bottom: 32px;">
+            <div class="col-md-6 wow fadeInLeft" style="margin-bottom: 24px;">
+                <div style="background: rgba(24,24,24,0.92); border-radius: 18px; padding: 32px 24px; box-shadow: 0 4px 32px #d4af3722; border: 2px solid #ffffff;">
+                <i class="fa fa-code" style="font-size: 2.2rem; color: #ffffff; margin-bottom: 16px;"></i>
+                <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 12px;">Projetos Práticos</h3>
+                <p style="color: #fcfcfc;">Coloque a mão na massa com exercícios e projetos reais que consolidam seu aprendizado. Desde calculadoras simples até jogos e aplicações web, você vai aplicar o que aprendeu e construir um portfólio para mostrar suas habilidades</p>
+                </div>
+            </div>
+            <div class="col-md-6 wow fadeInRight" style="margin-bottom: 24px;">
+                <div style="background: rgba(24,24,24,0.92); border-radius: 18px; padding: 32px 24px; box-shadow: 0 4px 32px #d4af3722; border: 2px solid #f9f9f9;">
+                <i class="fa fa-smile-o" style="font-size: 2.2rem; color: #ffffff; margin-bottom: 16px;"></i>
+                <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 12px;">Clientes Satisfeitos</h3>
+                <p style="color: #fdfcfa;">Quem concluiu nosso curso adquiriu conhecimentos sólidos em programação e motivação para seguir evoluindo. Temos diversas histórias de alunos que começaram do zero e hoje desenvolvem seus próprios projetos com autonomia. A satisfação deles é o nosso principal reconhecimento.</p>
+                </div>
+            </div>
+            </div>
+            <div class="row" style="margin-bottom: 0;">
+                <div class="col-md-12 wow fadeInUp">
+                    <div style="background: linear-gradient(90deg, #ffffff 10%, #1f1f1f 100%); border-radius: 18px; padding: 32px 24px; box-shadow: 0 4px 32px #d4af3722;">
+                        <h2 style="color: #181818; font-size: 1.6rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px;">Venha viver a experiência Pixels</h2>
+                        <p style="color: #181818; font-size: 1.1rem; margin-bottom: 0;">
+                            Comece hoje sua jornada na programação com a gente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services" class="content-block">
+        <div id="numbers" class="parallax">
+            <div class="overlay">
+                <div class="container-fluid numbers-title">
+                    <div class="container">
+                        <div class="row block-heading">
+                            <h1>Nossos Diferenciais</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid">
+                    <ul class="numbersList">
+                        <li class="col-md-2 col-sm-4 col-xs-6">
+                            <h4>Parcerias </h4>
+                            <span id="number1" class="count1 count-timer">2</span>
+                        </li>
+                        <li class="col-md-2 col-sm-4 col-xs-6">
+                            <h4> Formandos</h4>
+                            <span id="number2" class="count2">500+</span>
+                        </li>
+                        <li class="col-md-2 col-sm-4 col-xs-6">
+                            <h4> Ritmo Personalizado</h4>
+                            <span id="number3"  class="count3">Sim</span>
+                        </li>
+                        <li class="col-md-2 col-sm-4 col-xs-6">
+                            <h4> Alunos Satisfeitos</h4>
+                            <span id="number4" class="count4">100%</span>
+                        </li>
+                        <li class="col-md-2 col-sm-4 col-xs-6">
+                            <h4> Garantia de Aprendizado</h4>
+                            <span id="number5" class="count5">Sim</span>
+                        </li>
+                        <li class="col-md-2 col-sm-4 col-xs-6">
+                            <h4> Consultas a Professores </h4>
+                            <span id="number6" class="count6">Personalizado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+
+    <div class="content-block" id="testimonials">
+        <header class="block-heading cleafix text-center">
+            <h1>O que dizem nossos Alunos</h1>
+        </header>
+        <div class="block-content text-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 col-md-offset-3">
+                        <div class="owl-carousel">
+                            <div class="owl-item">
+                                <div class="testimonial">
+                                    <img alt="Foto do Cliente" src="img/aluno3.jpg" style="width:80px; height:80px; object-fit:cover; border-radius:50%; margin: 0 auto 18px;">
+                                    <p>Atendimento diferenciado, aprendi muito aqui. E pretendo continuar aprendendo!</p>
+                                    <strong>Luan Peres</strong>
+                                </div>
+                            </div>
+                            <div class="owl-item">
+                                <div class="testimonial">
+                                    <img alt="Foto do Cliente" src="img/virginia.jpg" style="width:80px; height:80px; object-fit:cover; border-radius:50%; margin: 0 auto 18px;">
+                                    <p> fui muito bem atendida. Aprendi muito com eles, Recomendo a todos!</p>
+                                    <strong>Virginia fonseca</strong>
+                                </div>
+                            </div>
+                            <div class="owl-item">
+                                <div class="testimonial">
+                                    <img alt="Foto do Cliente" src="img/aluno1.webp" style="width:80px; height:80px; object-fit:cover; border-radius:50%; margin: 0 auto 18px;">
+                                    <p>Equipe daora tirou todas minhas dúvidas. Parabens estou muito satisfeito</p>
+                                    <strong>Eduardo oliveira</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-block" id="contact">
+        <div class="overlay-3">
+            <header class="block-heading cleafix text-center">
+                <h1>Fale Conosco</h1>
+                <p> tire suas dúvidas. Estamos pronto está pronta para te atender!</p>
+            </header>
+            <div class="block-content text-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 wow animated fadeInLeft">
+                            <form class="contact-form" id="contato-form">
+                                <input type="text" name="name" placeholder="Nome" required>
+                                <input type="email" name="email" placeholder="E-mail" required>
+                                <input type="text" name="carro" placeholder="Qual dos cursos?">
+                                <textarea rows="5" name="message" placeholder="Digite sua Dúvida..." required></textarea>
+                                <input type="submit" value="Enviar">
+                            </form>
+                            <script>
+document.getElementById('contato-form').onsubmit = async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+        name: form.name.value,
+        email: form.email.value,
+        carro: form.carro.value,
+        message: form.message.value
+    };
+    const resp = await fetch('http://localhost:3001/contato', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    if (resp.ok) {
+        alert('Mensagem enviada com sucesso!');
+        form.reset();
+    } else {
+        alert('Erro ao enviar. Tente novamente.');
+    }
+};
+</script>
+                        </div>
+                        <div class="col-md-6 wow animated fadeInRight">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="contact-info">
+                                        <div class="clearfix">
+                                            <div class="rotated-icon">
+                                                <div class="sqaure-nebir"></div>
+                                                <i class="fa fa-map-marker"></i>
+                                            </div>
+                                            <p><strong> Endereço:</strong> Av. São Luíz, 484 - Vila Rosalia, Guarulhos - SP, 07072-000</p>
+                                        </div>
+                                        <div class="clearfix">
+                                            <div class="rotated-icon">
+                                                <div class="sqaure-nebir"></div>
+                                                <i class="fa fa-mobile"></i>
+                                            </div>
+                                            <p><strong> Telefone:</strong> (11) 97031-0981 </p>
+                                        </div>
+                                        <div class="clearfix">
+                                            <div class="rotated-icon">
+                                                <div class="sqaure-nebir"></div>
+                                                <i class="fa fa-envelope-o"></i>
+                                            </div>
+                                            <p>
+                                                <strong> E-mail:</strong> testecurso134@gmail.com
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <ul class="social-box">
+                                  
+                                    <li style="display: inline-block; margin-right: 10px;">
+                                        <a class="instagram-icon" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" style="display: flex; align-items: center; gap: 8px;">
+                                            <img src="img/instagram.png" alt="Instagram" style="width: 1.3em; height: 1.3em; vertical-align: middle; filter: invert(1);">
+                                            <span style="color: #fff; font-size: 1.1em;">Instagram</span>
+                                        </a>
+                                    </li>
+                                    <li style="display: inline-block;">
+                                        <a class="twitter-icon" href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter" style="display: flex; align-items: center; gap: 8px;">
+                                            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twitter.svg" alt="Twitter" style="width: 1.3em; height: 1.3em; vertical-align: middle; filter: invert(1);">
+                                            <span style="color: #fff; font-size: 1.1em;">Twitter</span>
+                                        </a>
+                                    </li>
+                                   
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>	<!-- block-content -->
+        </div>	<!-- overlay-3 -->
+    </div>	<!-- content-block -->
+
+    <footer id="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="copyright">&copy; 2025 Pixels, Do zero ao código, sua jornada na programação começa aqui, de onde você estiver</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="designed-by">Desenvolvido para o <a href="http://themewagon.com/" target="_blank">TCC</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- js -->
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.actual.min.js"></script>
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.isonscreen.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        $(document).ready(function(){
+              $('.owl-carousel').owlCarousel({
+                loop:true,
+                margin:10,
+                autoplay:true,
+                autoplayTimeout:3000,
+                autoplayHoverPause:true,
+                responsiveClass:true,
+                responsive:{
+                        0:{
+                            items:1,
+                        },
+                        600:{
+                            items:1,
+                        },
+                        1000:{
+                            items:1,
+                        }
+                }
+            })
+        });
+    </script>
+    <script>
+        let lastScroll = 0;
+$(window).on('scroll', function() {
+    var scroll = $(window).scrollTop();
+    var $topBar = $('.top-bar-fixed');
+    if(scroll > lastScroll && scroll > 60){
+        // Descendo: esconde o topo
+        $topBar.addClass('minimized').removeClass('restored');
+    } else {
+        // Subindo: mostra o topo
+        $topBar.removeClass('minimized').addClass('restored');
+    }
+    lastScroll = scroll;
+});
+    </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cursor = document.querySelector('.cursor-custom');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = (e.clientX - 18) + 'px';
+        cursor.style.top = (e.clientY - 18) + 'px';
+    });
+
+    // Elementos clicáveis
+    const hoverables = document.querySelectorAll('a, button, input[type="submit"], .btn, label, select, textarea');
+    hoverables.forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+    });
+
+    // Animação especial ao passar sobre as fotos dos carros
+    const carImgs = document.querySelectorAll('.portfolio-items img');
+    carImgs.forEach(img => {
+        img.addEventListener('mouseenter', () => cursor.classList.add('cursor-img-hover'));
+        img.addEventListener('mouseleave', () => cursor.classList.remove('cursor-img-hover'));
+    });
+});
+</script>
+    <script>
+// filepath: c:\Users\Administrador\Desktop\lebomboclat\Developer-master\index.html
+function updateActiveMenu() {
+    var hash = window.location.hash;
+    $('.navbar-nav li').removeClass('active');
+    if (hash && hash.startsWith('#')) {
+        $('.navbar-nav li a').each(function() {
+            if ($(this).attr('href') === hash) {
+                $(this).parent().addClass('active');
+            }
+        });
+    }
+    // Se não houver hash (página externa), nenhum fica ativo
+}
+$(document).ready(function(){
+    updateActiveMenu();
+    $(window).on('hashchange', updateActiveMenu);
+    $('.navbar-nav li a').on('click', function() {
+        setTimeout(updateActiveMenu, 10);
+    });
+});
+</script>
+<!-- Adicione este script ANTES do </body> (já está com jQuery inclusivo) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const items = Array.from(document.querySelectorAll('.portfolio-items .element-item.grid'));
+    let revealed = 0;
+
+    function revealSequentially() {
+        const windowBottom = window.innerHeight + window.scrollY;
+        // Revela apenas o próximo item que está visível na tela
+        if (revealed < items.length) {
+            const item = items[revealed];
+            const itemTop = item.getBoundingClientRect().top + window.scrollY;
+            if (windowBottom > itemTop + 80) {
+                item.classList.add('visible');
+                item.style.pointerEvents = 'auto';
+                revealed++;
+                // Chama o próximo com um pequeno delay para efeito sequencial
+                setTimeout(revealSequentially, 120);
+            }
+        }
+    }
+
+    // Ao rolar, tenta revelar o próximo
+    window.addEventListener('scroll', revealSequentially);
+    // Revela ao carregar
+    revealSequentially();
+});
+</script>
+    <div class="cursor-custom"></div>
+</body>
+</html>

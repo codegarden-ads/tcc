@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Pong - JS Canvas</title>
+ <link rel="icon" type="image/jpeg" href="img/preto.png">
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(120deg, #181818 80%, #222 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+    color: #fff;
+  }
+  canvas {
+    background: #222;
+    border: 4px solid #d4af37;
+    border-radius: 16px;
+    box-shadow: 0 0 20px #d4af37cc;
+  }
+  #score {
+    position: fixed;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: 0 2px 12px #000;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+  <div id="score">Você: 0 &nbsp;&nbsp;|&nbsp;&nbsp; Computador: 0</div>
+  <canvas id="pong" width="800" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('pong');
+    const ctx = canvas.getContext('2d');
+
+    const paddleWidth = 12;
+    const paddleHeight = 100;
+    const paddleSpeed = 8;
+
+    const ballRadius = 10;
+
+    let playerScore = 0;
+    let computerScore = 0;
+
+    // Player paddle
+    const player = {
+      x: 10,
+      y: canvas.height / 2 - paddleHeight / 2,
+      width: paddleWidth,
+      height: paddleHeight,
+      dy: 0
+    };
+
+    // Computer paddle
+    const computer = {
+      x: canvas.width - paddleWidth - 10,
+      y: canvas.height / 2 - paddleHeight / 2,
+      width: paddleWidth,
+      height: paddleHeight,
+      dy: 6
+    };
+
+    // Ball
+    const ball = {
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      radius: ballRadius,
+      speed: 6,
+      dx: 6 * (Math.random() > 0.5 ? 1 : -1),
+      dy: 6 * (Math.random() * 2 - 1)
+    };
+
+    function drawRect(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    function drawCircle(x, y, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawNet() {
+      ctx.fillStyle = '#d4af37';
+      const netWidth = 4;
+      const netHeight = 20;
+      for(let i=0; i < canvas.height; i += netHeight * 2) {
+        ctx.fillRect(canvas.width/2 - netWidth/2, i, netWidth, netHeight);
+      }
+    }
+
+    function drawScore() {
+      const scoreDiv = document.getElementById('score');
+      scoreDiv.textContent = `Jogador: ${playerScore}  |  Computador: ${computerScore}`;
+    }
+
+    function movePlayer() {
+      player.y += player.dy;
+      if (player.y < 0) player.y = 0;
+      if (player.y + player.height > canvas.height) player.y = canvas.height - player.height;
+    }
+
+    function moveComputer() {
+      // Move paddle toward ball with easing
+      let targetY = ball.y - computer.height / 2;
+      if (computer.y < targetY) {
+        computer.y += computer.dy;
+        if (computer.y > targetY) computer.y = targetY;
+      } else {
+        computer.y -= computer.dy;
+        if (computer.y < targetY) computer.y = targetY;
+      }
+
+      // Clamp inside canvas
+      if (computer.y < 0) computer.y = 0;
+      if (computer.y + computer.height > canvas.height) computer.y = canvas.height - computer.height;
+    }
+
+    function resetBall() {
+      ball.x = canvas.width / 2;
+      ball.y = canvas.height / 2;
+      ball.dx = ball.speed * (Math.random() > 0.5 ? 1 : -1);
+      ball.dy = ball.speed * (Math.random() * 2 - 1);
+    }
+
+    function moveBall() {
+      ball.x += ball.dx;
+      ball.y += ball.dy;
+
+      // Top and bottom walls
+      if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) {
+        ball.dy = -ball.dy;
+      }
+
+      // Player paddle collision
+      if (
+        ball.x - ball.radius < player.x + player.width &&
+        ball.y > player.y &&
+        ball.y < player.y + player.height
+      ) {
+        ball.dx = -ball.dx;
+        // Slightly change vertical direction based on where it hit the paddle
+        let collidePoint = ball.y - (player.y + player.height / 2);
+        collidePoint = collidePoint / (player.height / 2);
+        ball.dy = ball.speed * collidePoint;
+      }
+
+      // Computer paddle collision
+      if (
+        ball.x + ball.radius > computer.x &&
+        ball.y > computer.y &&
+        ball.y < computer.y + computer.height
+      ) {
+        ball.dx = -ball.dx;
+        let collidePoint = ball.y - (computer.y + computer.height / 2);
+        collidePoint = collidePoint / (computer.height / 2);
+        ball.dy = ball.speed * collidePoint;
+      }
+
+      // Score update
+      if (ball.x - ball.radius < 0) {
+        computerScore++;
+        resetBall();
+      } else if (ball.x + ball.radius > canvas.width) {
+        playerScore++;
+        resetBall();
+      }
+    }
+
+    function draw() {
+      // Fundo
+      drawRect(0, 0, canvas.width, canvas.height, '#222');
+
+      // Rede
+      drawNet();
+
+      // Paletas
+      drawRect(player.x, player.y, player.width, player.height, '#d4af37');
+      drawRect(computer.x, computer.y, computer.width, computer.height, '#d4af37');
+
+      // Bola
+      drawCircle(ball.x, ball.y, ball.radius, '#ffd700');
+    }
+
+    function update() {
+      movePlayer();
+      moveComputer();
+      moveBall();
+      draw();
+      drawScore();
+    }
+
+    // Controla o jogador com as teclas W e S
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'w' || e.key === 'W') {
+        player.dy = -paddleSpeed;
+      } else if(e.key === 's' || e.key === 'S') {
+        player.dy = paddleSpeed;
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if(e.key === 'w' || e.key === 'W' || e.key === 's' || e.key === 'S') {
+        player.dy = 0;
+      }
+    });
+
+    // Loop do jogo
+    function gameLoop() {
+      update();
+      requestAnimationFrame(gameLoop);
+    }
+
+    gameLoop();
+  </script>
+</body>
+</html>

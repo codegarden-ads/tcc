@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercicíos SQL</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffd700;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 10px;
+    }
+    h1 {
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    section {
+      background: #1e1e1e;
+      border: 2px solid #d4af37;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 8px;
+    }
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .custom-radio {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+      position: relative;
+      padding-left: 32px;
+      font-size: 1rem;
+      user-select: none;
+    }
+    .custom-radio input[type="radio"] {
+      opacity: 0;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .custom-radio .checkmark {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 22px;
+      width: 22px;
+      background-color: #232323;
+      border: 2px solid #d4af37;
+      border-radius: 50%;
+    }
+    .custom-radio input[type="radio"]:checked ~ .checkmark {
+      background-color: #d4af37;
+      border-color: #ffd700;
+      box-shadow: 0 0 0 2px #ffd70033;
+    }
+    .custom-radio .checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+    }
+    .custom-radio input[type="radio"]:checked ~ .checkmark:after {
+      display: block;
+      left: 6px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #232323;
+    }
+    button {
+      background-color: #d4af37;
+      border: none;
+      color: #121212;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #b8912d;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .correct {
+      background-color: #2e7d32;
+      color: #c8f5c8;
+    }
+    .incorrect {
+      background-color: #c62828;
+      color: #f5c8c8;
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('section').forEach(section => {
+        section.querySelectorAll('label').forEach(label => {
+          const input = label.querySelector('input[type="radio"]');
+          if (input) {
+            const text = label.innerHTML.replace(input.outerHTML, '').trim();
+            const wrapper = document.createElement('label');
+            wrapper.className = 'custom-radio';
+            const inputClone = input.cloneNode(true);
+            wrapper.appendChild(inputClone);
+            const checkmark = document.createElement('span');
+            checkmark.className = 'checkmark';
+            wrapper.appendChild(checkmark);
+            wrapper.append(' ' + text);
+            label.replaceWith(wrapper);
+          }
+        });
+      });
+    });
+    function checkAnswer(questionId, correctAnswer) {
+      const radios = document.getElementsByName(questionId);
+      let selected = null;
+      for (const r of radios) {
+        if (r.checked) {
+          selected = r.value;
+          break;
+        }
+      }
+      const feedback = document.getElementById('feedback-' + questionId);
+      if (!selected) {
+        feedback.textContent = 'Por favor, selecione uma resposta.';
+        feedback.className = 'feedback incorrect';
+        return;
+      }
+      if (selected === correctAnswer) {
+        feedback.textContent = 'Resposta correta! 🎉';
+        feedback.className = 'feedback correct';
+      } else {
+        feedback.textContent = 'Resposta incorreta. Tente novamente.';
+        feedback.className = 'feedback incorrect';
+      }
+    }
+  </script>
+</head>
+<body>
+  <h1>EXERCÍCIOS DE SQL</h1>
+
+  <section id="q1">
+    <div class="question">1. Qual comando é usado para buscar dados em SQL?</div>
+    <label><input type="radio" name="q1" value="a"> SELECT</label>
+    <label><input type="radio" name="q1" value="b"> GET</label>
+    <label><input type="radio" name="q1" value="c"> FETCH</label>
+    <label><input type="radio" name="q1" value="d"> RETRIEVE</label>
+    <button onclick="checkAnswer('q1', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q1"></div>
+  </section>
+
+  <section id="q2">
+    <div class="question">2. Qual comando insere dados em uma tabela?</div>
+    <label><input type="radio" name="q2" value="a"> PUT INTO</label>
+    <label><input type="radio" name="q2" value="b"> INSERT INTO</label>
+    <label><input type="radio" name="q2" value="c"> ADD TO</label>
+    <label><input type="radio" name="q2" value="d"> APPEND TO</label>
+    <button onclick="checkAnswer('q2', 'b')">Verificar</button>
+    <div class="feedback" id="feedback-q2"></div>
+  </section>
+
+  <section id="q3">
+    <div class="question">3. Qual comando atualiza registros existentes?</div>
+    <label><input type="radio" name="q3" value="a"> CHANGE</label>
+    <label><input type="radio" name="q3" value="b"> EDIT</label>
+    <label><input type="radio" name="q3" value="c"> MODIFY</label>
+    <label><input type="radio" name="q3" value="d"> UPDATE</label>
+    <button onclick="checkAnswer('q3', 'd')">Verificar</button>
+    <div class="feedback" id="feedback-q3"></div>
+  </section>
+
+  <section id="q4">
+  <div class="question">4. Qual comando remove uma tabela do banco de dados?</div>
+  <label><input type="radio" name="q4" value="a"> DELETE</label>
+  <label><input type="radio" name="q4" value="b"> DROP</label>
+  <label><input type="radio" name="q4" value="c"> REMOVE</label>
+  <label><input type="radio" name="q4" value="d"> ERASE</label>
+  <button onclick="checkAnswer('q4', 'b')">Verificar</button>
+  <div class="feedback" id="feedback-q4"></div>
+</section>
+
+<section id="q5">
+  <div class="question">5. Qual palavra-chave é usada para ordenar resultados?</div>
+  <label><input type="radio" name="q5" value="a"> ORDER</label>
+  <label><input type="radio" name="q5" value="b"> SORT</label>
+  <label><input type="radio" name="q5" value="c"> ORDER BY</label>
+  <label><input type="radio" name="q5" value="d"> ARRANGE</label>
+  <button onclick="checkAnswer('q5', 'c')">Verificar</button>
+  <div class="feedback" id="feedback-q5"></div>
+</section>
+
+<section id="q6">
+  <div class="question">6. Qual operador é usado para selecionar registros dentro de um intervalo?</div>
+  <label><input type="radio" name="q6" value="a"> BETWEEN</label>
+  <label><input type="radio" name="q6" value="b"> RANGE</label>
+  <label><input type="radio" name="q6" value="c"> LIMIT</label>
+  <label><input type="radio" name="q6" value="d"> IN</label>
+  <button onclick="checkAnswer('q6', 'a')">Verificar</button>
+  <div class="feedback" id="feedback-q6"></div>
+</section>
+
+<section id="q7">
+  <div class="question">7. Qual comando apaga todos os dados de uma tabela mas mantém a estrutura?</div>
+  <label><input type="radio" name="q7" value="a"> DELETE</label>
+  <label><input type="radio" name="q7" value="b"> REMOVE</label>
+  <label><input type="radio" name="q7" value="c"> TRUNCATE</label>
+  <label><input type="radio" name="q7" value="d"> CLEAR</label>
+  <button onclick="checkAnswer('q7', 'c')">Verificar</button>
+  <div class="feedback" id="feedback-q7"></div>
+</section>
+
+<section id="q8">
+  <div class="question">8. Qual cláusula é usada para filtrar resultados?</div>
+  <label><input type="radio" name="q8" value="a"> FILTER</label>
+  <label><input type="radio" name="q8" value="b"> WHERE</label>
+  <label><input type="radio" name="q8" value="c"> HAVING</label>
+  <label><input type="radio" name="q8" value="d"> LIMIT</label>
+  <button onclick="checkAnswer('q8', 'b')">Verificar</button>
+  <div class="feedback" id="feedback-q8"></div>
+</section>
+
+<section id="q9">
+  <div class="question">9. Qual comando cria uma nova tabela?</div>
+  <label><input type="radio" name="q9" value="a"> NEW TABLE</label>
+  <label><input type="radio" name="q9" value="b"> MAKE TABLE</label>
+  <label><input type="radio" name="q9" value="c"> CREATE TABLE</label>
+  <label><input type="radio" name="q9" value="d"> INIT TABLE</label>
+  <button onclick="checkAnswer('q9', 'c')">Verificar</button>
+  <div class="feedback" id="feedback-q9"></div>
+</section>
+
+<section id="q10">
+  <div class="question">10. Qual cláusula agrupa resultados por uma coluna específica?</div>
+  <label><input type="radio" name="q10" value="a"> GROUP BY</label>
+  <label><input type="radio" name="q10" value="b"> CLUSTER</label>
+  <label><input type="radio" name="q10" value="c"> BUNDLE</label>
+  <label><input type="radio" name="q10" value="d"> SORT BY</label>
+  <button onclick="checkAnswer('q10', 'a')">Verificar</button>
+  <div class="feedback" id="feedback-q10"></div>
+</section>
+
+  <button onclick="window.history.back()" style="display:block;margin:30px auto 0 auto;">Voltar</button>
+</body>
+</html>

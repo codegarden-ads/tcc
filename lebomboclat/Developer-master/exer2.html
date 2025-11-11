@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exercícios CSS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffd700;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 10px;
+        }
+        h1 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        section {
+            background: #1e1e1e;
+            border: 2px solid #d4af37;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .custom-radio {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+            position: relative;
+            padding-left: 32px;
+            font-size: 1rem;
+            user-select: none;
+            transition: color 0.2s;
+        }
+        .custom-radio input[type="radio"] {
+            opacity: 0;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            margin: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .custom-radio .checkmark {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 22px;
+            width: 22px;
+            background-color: #232323;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+        .custom-radio input[type="radio"]:checked ~ .checkmark {
+            background-color: #d4af37;
+            border-color: #ffd700;
+            box-shadow: 0 0 0 2px #ffd70033;
+        }
+        .custom-radio .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .custom-radio input[type="radio"]:checked ~ .checkmark:after {
+            display: block;
+        }
+        .custom-radio .checkmark:after {
+            left: 6px;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #232323;
+        }
+        button {
+            background-color: #d4af37;
+            border: none;
+            color: #121212;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #b8912d;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .correct {
+            background-color: #2e7d32;
+            color: #c8f5c8;
+        }
+        .incorrect {
+            background-color: #c62828;
+            color: #f5c8c8;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('section').forEach(section => {
+                section.querySelectorAll('label').forEach(label => {
+                    const input = label.querySelector('input[type="radio"]');
+                    if (input) {
+                        const text = label.innerHTML.replace(input.outerHTML, '').trim();
+                        const wrapper = document.createElement('label');
+                        wrapper.className = 'custom-radio';
+                        const inputClone = input.cloneNode(true);
+                        wrapper.appendChild(inputClone);
+                        const checkmark = document.createElement('span');
+                        checkmark.className = 'checkmark';
+                        wrapper.appendChild(checkmark);
+                        wrapper.append(' ' + text);
+                        label.replaceWith(wrapper);
+                    }
+                });
+            });
+        });
+        function checkAnswer(questionId, correctAnswer) {
+            const radios = document.getElementsByName(questionId);
+            let selected = null;
+            for (const r of radios) {
+                if (r.checked) {
+                    selected = r.value;
+                    break;
+                }
+            }
+            const feedback = document.getElementById('feedback-' + questionId);
+            if (!selected) {
+                feedback.textContent = 'Por favor, selecione uma resposta.';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+            if (selected === correctAnswer) {
+                feedback.textContent = 'Resposta correta! 🎉';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = 'Resposta incorreta. Tente novamente.';
+                feedback.className = 'feedback incorrect';
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>EXERCÍCIOS DE CSS</h1>
+    <section id="q1">
+        <div class="question">1. Qual é a extensão padrão de um arquivo CSS?</div>
+        <label><input type="radio" name="q1" value="a" /> .css</label>
+        <label><input type="radio" name="q1" value="b" /> .html</label>
+        <label><input type="radio" name="q1" value="c" /> .js</label>
+        <label><input type="radio" name="q1" value="d" /> .scss</label>
+        <button onclick="checkAnswer('q1', 'a')">Verificar</button>
+        <div class="feedback" id="feedback-q1"></div>
+    </section>
+    <section id="q2">
+        <div class="question">2. Qual propriedade CSS altera a cor do texto?</div>
+        <label><input type="radio" name="q2" value="a" /> background-color</label>
+        <label><input type="radio" name="q2" value="b" /> color</label>
+        <label><input type="radio" name="q2" value="c" /> font-size</label>
+        <label><input type="radio" name="q2" value="d" /> border</label>
+        <button onclick="checkAnswer('q2', 'b')">Verificar</button>
+        <div class="feedback" id="feedback-q2"></div>
+    </section>
+    <section id="q3">
+        <div class="question">3. Como se aplica um arquivo CSS externo em um HTML?</div>
+        <label><input type="radio" name="q3" value="a" /> <script src="estilo.css"></script></label>
+        <label><input type="radio" name="q3" value="b" /> <link rel="stylesheet" href="estilo.css"></label>
+        <label><input type="radio" name="q3" value="c" /> <style src="estilo.css"></style></label>
+        <label><input type="radio" name="q3" value="d" /> <css href="estilo.css"></css></label>
+        <button onclick="checkAnswer('q3', 'b')">Verificar</button>
+        <div class="feedback" id="feedback-q3"></div>
+    </section>
+    <section id="q4">
+        <div class="question">4. Qual propriedade muda a cor de fundo de um elemento?</div>
+        <label><input type="radio" name="q4" value="a" /> color</label>
+        <label><input type="radio" name="q4" value="b" /> background-color</label>
+        <label><input type="radio" name="q4" value="c" /> border-color</label>
+        <label><input type="radio" name="q4" value="d" /> font-color</label>
+        <button onclick="checkAnswer('q4', 'b')">Verificar</button>
+        <div class="feedback" id="feedback-q4"></div>
+    </section>
+    <section id="q5">
+        <div class="question">5. Como selecionar todos os elementos <p> em CSS?</div>
+        <label><input type="radio" name="q5" value="a" /> .p { }</label>
+        <label><input type="radio" name="q5" value="b" /> #p { }</label>
+        <label><input type="radio" name="q5" value="c" /> p { }</label>
+        <label><input type="radio" name="q5" value="d" /> *p { }</label>
+        <button onclick="checkAnswer('q5', 'c')">Verificar</button>
+        <div class="feedback" id="feedback-q5"></div>
+    </section>
+    <section id="q6">
+        <div class="question">6. Qual propriedade altera o tamanho da fonte?</div>
+        <label><input type="radio" name="q6" value="a" /> font-size</label>
+        <label><input type="radio" name="q6" value="b" /> text-size</label>
+        <label><input type="radio" name="q6" value="c" /> size</label>
+        <label><input type="radio" name="q6" value="d" /> font-style</label>
+        <button onclick="checkAnswer('q6', 'a')">Verificar</button>
+        <div class="feedback" id="feedback-q6"></div>
+    </section>
+    <section id="q7">
+        <div class="question">7. Qual seletor seleciona um elemento pelo id "menu"?</div>
+        <label><input type="radio" name="q7" value="a" /> .menu</label>
+        <label><input type="radio" name="q7" value="b" /> menu</label>
+        <label><input type="radio" name="q7" value="c" /> #menu</label>
+        <label><input type="radio" name="q7" value="d" /> *menu</label>
+        <button onclick="checkAnswer('q7', 'c')">Verificar</button>
+        <div class="feedback" id="feedback-q7"></div>
+    </section>
+    <section id="q8">
+        <div class="question">8. Qual propriedade adiciona uma borda ao redor de um elemento?</div>
+        <label><input type="radio" name="q8" value="a" /> border</label>
+        <label><input type="radio" name="q8" value="b" /> outline</label>
+        <label><input type="radio" name="q8" value="c" /> margin</label>
+        <label><input type="radio" name="q8" value="d" /> padding</label>
+        <button onclick="checkAnswer('q8', 'a')">Verificar</button>
+        <div class="feedback" id="feedback-q8"></div>
+    </section>
+    <section id="q9">
+        <div class="question">9. Qual propriedade define o espaçamento interno de um elemento?</div>
+        <label><input type="radio" name="q9" value="a" /> margin</label>
+        <label><input type="radio" name="q9" value="b" /> padding</label>
+        <label><input type="radio" name="q9" value="c" /> border</label>
+        <label><input type="radio" name="q9" value="d" /> spacing</label>
+        <button onclick="checkAnswer('q9', 'b')">Verificar</button>
+        <div class="feedback" id="feedback-q9"></div>
+    </section>
+    <section id="q10">
+        <div class="question">10. Qual propriedade centraliza um texto?</div>
+        <label><input type="radio" name="q10" value="a" /> text-align</label>
+        <label><input type="radio" name="q10" value="b" /> align</label>
+        <label><input type="radio" name="q10" value="c" /> center</label>
+        <label><input type="radio" name="q10" value="d" /> vertical-align</label>
+        <button onclick="checkAnswer('q10', 'a')">Verificar</button>
+        <div class="feedback" id="feedback-q10"></div>
+    </section>
+    <button onclick="window.history.back()" style="display:block;margin:30px auto 0 auto;">Voltar</button>
+</body>
+</html>

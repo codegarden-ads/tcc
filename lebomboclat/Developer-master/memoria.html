@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Memória</title>
+   <link rel="icon" type="image/jpeg" href="img/preto.png">
+<style>
+    /* Cores premium: preto, dourado, branco e cinza escuro */
+    body {
+        background: linear-gradient(120deg, #181818 80%, #222 100%);
+        color: #fff;
+        font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+        padding-top: 90px;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    h1 {
+        margin: 28px 0 14px;
+        color: #ffd700;
+        font-family: 'Playfair Display', 'Montserrat', serif;
+        text-shadow: 0 2px 12px #000, 0 0 8px #fff8;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-size: 1.7rem;
+    }
+    .game-board {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        grid-gap: 18px;
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+    .card {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #232323 70%, #d4af37 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        color: #fff;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        position: relative;
+        box-shadow: 0 4px 24px #d4af3722, 0 2px 16px #0008;
+        border: 2px solid #ffd700;
+        overflow: hidden;
+    }
+    .card.flipped, .card.matched {
+        background: linear-gradient(135deg, #fffbe6 80%, #d4af37 100%);
+        color: #181818;
+        cursor: default;
+        border-color: #fffbe6;
+        box-shadow: 0 4px 32px #ffd70055;
+    }
+    .card-content {
+        visibility: hidden;
+        transition: visibility 0.3s;
+    }
+    .card.flipped .card-content,
+    .card.matched .card-content {
+        visibility: visible;
+    }
+    /* Barra superior premium */
+    .top-bar-fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        background: rgba(24,24,24,0.98);
+        box-shadow: 0 4px 24px rgba(212,175,55,0.10), 0 2px 16px rgba(0,0,0,0.18);
+        z-index: 1000;
+        border-bottom: 2px solid #3e3d3a;
+    }
+    #site-header {
+        text-align: center;
+        padding-top: 8px;
+        padding-bottom: 2px;
+        background: transparent;
+        position: relative;
+        z-index: 10;
+    }
+    #site-header h1 a {
+        color: #f4f4f4;
+        font-family: 'Playfair Display', 'Montserrat', serif;
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        font-weight: 900;
+        text-shadow: 0 2px 12px #000, 0 0 8px #f8f8f8aa;
+        transition: color 0.3s, text-shadow 0.3s;
+    }
+    #site-header h1 a:hover {
+        color: #ffd700;
+        text-shadow: 0 2px 16px #eceae6, 0 0 8px #ffd700;
+    }
+    .navbar.site-nav {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        margin-top: 0;
+        margin-bottom: 0;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        z-index: 9;
+    }
+    .navbar-nav {
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        list-style: none;
+        padding: 0;
+    }
+    .navbar-nav > li > a {
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 30px;
+        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        background: transparent;
+        box-shadow: 0 0 0 #efeeea;
+        position: relative;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .navbar-nav > li > a:hover,
+    .navbar-nav > li > a:focus {
+        background: linear-gradient(90deg, #ffd700 60%, #181818 100%);
+        color: #181818;
+        box-shadow: 0 4px 24px #ffd700cc, 0 0 8px #1d1d1c99;
+        border: none;
+    }
+    .navbar-nav > li > a::after {
+        content: "";
+        display: block;
+        position: absolute;
+        left: -75%;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(120deg, rgba(238, 232, 232, 0.15) 0%, rgba(18, 18, 18, 0) 100%);
+        transform: skewX(-20deg);
+        transition: left 0.5s;
+        pointer-events: none;
+    }
+    .navbar-nav > li > a:hover::after {
+        left: 120%;
+    }
+    @media (max-width: 991px) {
+        .game-board {
+            grid-template-columns: repeat(2, 100px);
+            grid-gap: 14px;
+        }
+    }
+    @media (max-width: 767px) {
+        body {
+            padding-top: 56px;
+        }
+        #site-header {
+            padding-top: 2px;
+        }
+        #site-header h1 a {
+            font-size: 1rem;
+        }
+        .navbar-nav > li > a {
+            font-size: 0.95rem;
+            padding: 7px 7px;
+        }
+        h1 {
+            font-size: 1rem;
+        }
+        .game-board {
+            grid-template-columns: repeat(2, 80px);
+            grid-gap: 10px;
+        }
+        .card {
+            width: 80px;
+            height: 80px;
+            font-size: 1.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <div class="top-bar-fixed">
+        <header id="site-header" class="clearfix">
+            <h1><a href="#">Pixels</a></h1>
+        </header>
+        <nav class="navbar site-nav" role="navigation">
+            <ul class="navbar-nav">
+                <li><a href="#header"><i class="fa fa-home"></i> <span>Início</span></a></li>
+                <li><a href="#portfolio"><i class="fa fa-graduation-cap"></i> Cursos</a></li>
+                <li><a href="#about"><i class="fa fa-info-circle"></i> Sobre Nós</a></li>
+                <li><a href="#testimonials"><i class="fa fa-users"></i> Avaliações</a></li>
+                <li><a href="#contact"><i class="fa fa-phone-square"></i> Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div style="height:120px;"></div>
+  <h1>Jogo da Memória</h1>
+  <div class="game-board" id="gameBoard"></div>
+
+  <script>
+    const icons = ['💻','🖥️','🖱️','⌨️','📱','🧑‍💻','🔧','📝'];
+    let cards = [...icons, ...icons];
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+
+    function shuffle(array) {
+      return array.sort(() => 0.5 - Math.random());
+    }
+
+    function createBoard() {
+      const board = document.getElementById('gameBoard');
+      board.innerHTML = '';
+      shuffle(cards).forEach((icon, index) => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.dataset.icon = icon;
+        card.innerHTML = `<div class="card-content">${icon}</div>`;
+        card.addEventListener('click', flipCard);
+        board.appendChild(card);
+      });
+    }
+
+    function flipCard() {
+      if (lockBoard || this.classList.contains('flipped')) return;
+
+      this.classList.add('flipped');
+
+      if (!firstCard) {
+        firstCard = this;
+        return;
+      }
+
+      secondCard = this;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      const isMatch = firstCard.dataset.icon === secondCard.dataset.icon;
+
+      if (isMatch) {
+        firstCard.classList.add('matched');
+        secondCard.classList.add('matched');
+        resetTurn();
+      } else {
+        lockBoard = true;
+        setTimeout(() => {
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          resetTurn();
+        }, 1000);
+      }
+    }
+
+    function resetTurn() {
+      [firstCard, secondCard] = [null, null];
+      lockBoard = false;
+    }
+
+    createBoard();
+  </script>
+</body>
+</html>

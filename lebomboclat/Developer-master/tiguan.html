@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>W3.CSS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,700|Open+Sans:400,700&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/jpeg" href="img/preto.png">
+    <style>
+        body {
+            background: #181818;
+            color: #fff;
+            font-family: 'Open Sans', Arial, sans-serif;
+            padding-top: 130px;
+        }
+        .top-bar-fixed {
+            position: fixed;
+            top: -12px;
+            left: 0;
+            width: 100vw;
+            background: #181818;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+            z-index: 1000;
+            padding-bottom: 0;
+            transition: all 0.4s cubic-bezier(.77,0,.18,1), transform 0.4s cubic-bezier(.77,0,.18,1);
+            will-change: transform;
+            margin-top: 0;
+        }
+        #site-header {
+            text-align: center;
+            padding-top: 40px;
+            padding-bottom: 10px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        #site-header h1 a {
+            color: #d4af37;
+            font-family: 'Oswald', 'Roboto Condensed', Arial, sans-serif;
+            font-size: 3.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        #site-header h1 a:hover {
+            color: #fff;
+        }
+        .navbar.site-nav {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-top: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 9;
+        }
+        .navbar-nav {
+            float: none;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .navbar-nav > li > a {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: background 0.3s, color 0.3s;
+            background: transparent;
+        }
+        .navbar-nav > li.active > a,
+        .navbar-nav > li > a:hover,
+        .navbar-nav > li > a:focus {
+            background: #d4af37;
+            color: #181818;
+        }
+        @media (max-width: 767px) {
+            body {
+                padding-top: 90px;
+            }
+            .top-bar-fixed #site-header {
+                padding-top: 10px;
+            }
+            #site-header h1 a {
+                font-size: 2rem;
+            }
+            .navbar-nav > li > a {
+                font-size: 1rem;
+                padding: 10px 10px;
+            }
+        }
+        .car-detail-container { max-width: 900px; margin: 40px auto; background: #222; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.18); padding: 32px; }
+        .car-detail-img { width: 100%; max-width: 420px; border-radius: 12px; border: 2px solid #d4af37; margin-bottom: 24px; }
+        .car-title { color: #d4af37; font-family: 'Oswald', Arial, sans-serif; font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+        .car-price { background: #d4af37; color: #181818; font-size: 1.7rem; border-radius: 20px; padding: 10px 32px; font-weight: 700; display: inline-block; margin-bottom: 24px; }
+        .car-specs { margin: 24px 0; }
+        .car-specs h3 { color: #d4af37; font-size: 1.3rem; margin-bottom: 12px; }
+        .car-specs ul { list-style: none; padding: 0; }
+        .car-specs li { margin-bottom: 8px; font-size: 1.1rem; }
+        .btn-back { background: #d4af37; color: #181818; border: none; border-radius: 30px; font-weight: 700; padding: 12px 38px; font-size: 1.1rem; margin-top: 20px; text-decoration: none; display: inline-block; transition: background 0.3s, color 0.3s; }
+        .btn-back:hover { background: #fff; color: #d4af37; }
+    </style>
+</head>
+<body>
+    <div class="top-bar-fixed wow fadeInDown">
+        <header id="site-header" class="clearfix">
+            <h1><a href="index.html">Pixels</a></h1>
+        </header>
+        <nav class="navbar site-nav" role="navigation">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <i class="fa fa-bars fa-2x"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html"><i class="fa fa-home"></i> <span>Início</span></a></li>
+                    <li><a href="index.html#portfolio"><i class="fa fa-car"></i> Cursos</a></li>
+                    <li><a href="index.html#about"><i class="fa fa-info-circle"></i> Sobre Nós</a></li>
+                    <li><a href="index.html#testimonials"><i class="fa fa-users"></i> Clientes</a></li>
+                    <li><a href="index.html#contact"><i class="fa fa-phone-square"></i> Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <div class="container" style="margin-top:40px;">
+        <div class="isotope portfolio-items" style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: center;">
+            <a href="ferrari-458.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215"
+                                src="https://www.youtube.com/embed/LpnJG_bi4U0"
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 1<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="porsche-911.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/3od_WKKDK3M" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 2 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="bmw-m8.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/CssHL7zb7Oo" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 3 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="lamborghini-gallardo.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/1c8qKD5GCt8" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 4<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="audi-rs6.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/QD5Vej7VHpQ" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 5<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="audi-rs3.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/T89ohiRLCdU" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 6<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="mercedes-g63.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/U3Pkc-xLXm4" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 7 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="maserati.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/TJj-FOp4UKc" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 8 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="fiat500.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/DnE3T53Dszo" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 9 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="tiguan.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/SwHZJJyUPj4" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 10 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="mustang.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/qpojRNMJYIY" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 11 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="rx500.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/4hnq6o_AW58" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 12 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="gr.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/6Jg4Gh2b1TQ" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs"> Aula 13 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="roma.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/Udx6Q7cruyc" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs">Aula 14<span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+            <a href="revuelto.html" class="car-link" style="flex: 1 1 420px; max-width: 480px; min-width: 320px;">
+                <div class="element-item grid wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="effect-zoe">
+                        <iframe class="img-responsive" width="100%" height="215" 
+                                src="https://www.youtube.com/embed/z62h5fSR1z0" 
+                                title="Aula de Programação" frameborder="0" allowfullscreen>
+                        </iframe>
+                        <figcaption>
+                            <h2 class="hidden-xs"> Aula 15 <span></span></h2>
+                            <p class="icon-links">
+                                <span class="label label-primary">Gratuito</span>
+                            </p>
+                        </figcaption>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+<style>
+        .note-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #1e1e1e;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 0 24px #d4af3715;
+            color: #fff;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .note-container h2 {
+            color: #d4af37;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .note-container textarea {
+            width: 100%;
+            height: 250px;
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .note-container button {
+            margin-top: 16px;
+            background-color: #d4af37;
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .note-container button:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .note-container .status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+    <div class="note-container">
+        <h2>📝 Bloco de Anotações da Aula</h2>
+        <textarea id="bloco" placeholder="Escreva aqui suas anotações..."></textarea>
+        <button onclick="salvarAnotacoes()">💾 Salvar Anotações</button>
+        <div class="status" id="statusMsg"></div>
+    </div>
+    <script>
+        const textarea = document.getElementById('bloco');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Carrega as anotações salvas
+        window.onload = () => {
+            const textoSalvo = localStorage.getItem('anotacoesHTML');
+            if (textoSalvo) {
+                textarea.value = textoSalvo;
+                statusMsg.textContent = "Anotações carregadas com sucesso ✅";
+            }
+        }
+
+        // Salva as anotações
+        function salvarAnotacoes() {
+            const conteudo = textarea.value;
+            localStorage.setItem('anotacoesHTML', conteudo);
+            statusMsg.textContent = "Anotações salvas com sucesso ✔️";
+        }
+    </script>
+    <div style="display: flex; justify-content: center; margin: 40px 0;">
+    <a href="exer11.html" class="btn-back" style="font-size:1.18rem; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 2px 12px #d4af3720;">
+        <i class="fa fa-pencil-square-o" aria-hidden="true" style="color:#000000; font-size:1.4em;"></i>
+        Exercícios
+    </a>
+</div>
+    <div class="car-detail-container" style="margin-top:40px; background:#232323; color:#fff;">
+        <h2 class="car-title" style="margin-bottom:24px;">Como usar o W3.CSS?</h2>
+        <p>Basta colocar essa linha no <code>&lt;head&gt;</code> do seu HTML:</p>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px;"><code>&lt;link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"&gt;</code></pre>
+        
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">🎨 Classes básicas do W3.CSS</h3>
+        <table class="table table-bordered" style="background:#222; color:#fff;">
+            <thead>
+                <tr><th>Classe</th><th>O que faz</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>w3-container</code></td><td>Espaço com padding (margem interna)</td></tr>
+                <tr><td><code>w3-row</code></td><td>Cria uma linha para layout</td></tr>
+                <tr><td><code>w3-col</code></td><td>Coluna dentro da linha</td></tr>
+                <tr><td><code>w3-button</code></td><td>Botão estilizado</td></tr>
+                <tr><td><code>w3-card</code></td><td>Cartão com sombra e borda</td></tr>
+                <tr><td><code>w3-center</code></td><td>Centraliza conteúdo</td></tr>
+                <tr><td><code>w3-margin</code></td><td>Espaço externo (margem)</td></tr>
+                <tr><td><code>w3-padding</code></td><td>Espaço interno (padding)</td></tr>
+                <tr><td><code>w3-hide / w3-show</code></td><td>Esconder/mostrar elemento</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">📱 Responsividade fácil</h3>
+        <p>W3.CSS usa um sistema de grade (grid) simples:</p>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px;"><code>&lt;div class="w3-row"&gt;
+        &lt;div class="w3-col m6 l4"&gt;Coluna 1&lt;/div&gt;
+        &lt;div class="w3-col m6 l8"&gt;Coluna 2&lt;/div&gt;
+    &lt;/div&gt;</code></pre>
+        <ul>
+            <li><code>m6</code> → ocupa 6/12 na tela média (tablet)</li>
+            <li><code>l4</code> → ocupa 4/12 na tela grande (desktop)</li>
+        </ul>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">🎨 Cores prontas</h3>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px;"><code>&lt;div class="w3-container w3-red"&gt;Vermelho&lt;/div&gt;
+    &lt;div class="w3-container w3-blue"&gt;Azul&lt;/div&gt;
+    &lt;div class="w3-container w3-green"&gt;Verde&lt;/div&gt;
+    &lt;div class="w3-container w3-yellow"&gt;Amarelo&lt;/div&gt;
+    &lt;div class="w3-container w3-black"&gt;Preto&lt;/div&gt;</code></pre>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">🖼️ Imagens responsivas</h3>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px;"><code>&lt;img src="foto.jpg" class="w3-image w3-round"&gt;</code></pre>
+        <ul>
+            <li><code>w3-image</code> → deixa a imagem responsiva</li>
+            <li><code>w3-round</code> → bordas arredondadas</li>
+        </ul>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">📦 Botões estilosos</h3>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px;"><code>&lt;button class="w3-button w3-teal w3-round"&gt;Clique aqui&lt;/button&gt;</code></pre>
+        <ul>
+            <li><code>w3-teal</code> → cor turquesa</li>
+            <li><code>w3-round</code> → bordas arredondadas</li>
+            <li>Também tem <code>w3-hover-*</code> para efeitos no hover (passar mouse)</li>
+        </ul>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">🧱 Cartões (cards)</h3>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px;"><code>&lt;div class="w3-card w3-padding w3-margin"&gt;
+        &lt;h3&gt;Título do Card&lt;/h3&gt;
+        &lt;p&gt;Conteúdo do card.&lt;/p&gt;
+    &lt;/div&gt;</code></pre>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">💡 Texto & fontes</h3>
+        <table class="table table-bordered" style="background:#222; color:#fff;">
+            <thead>
+                <tr><th>Classe</th><th>O que faz</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>w3-large</code></td><td>Texto maior</td></tr>
+                <tr><td><code>w3-small</code></td><td>Texto pequeno</td></tr>
+                <tr><td><code>w3-center</code></td><td>Texto centralizado</td></tr>
+                <tr><td><code>w3-opacity</code></td><td>Texto transparente</td></tr>
+                <tr><td><code>w3-text-red</code></td><td>Texto vermelho</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">🧩 Exemplo simples usando W3.CSS</h3>
+        <pre style="background:#181818; color:#d4af37; padding:12px; border-radius:8px; overflow-x:auto;"><code>&lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Exemplo W3.CSS&lt;/title&gt;
+        &lt;link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+
+    &lt;div class="w3-container w3-teal w3-center"&gt;
+        &lt;h1&gt;Meu Site Bonito&lt;/h1&gt;
+    &lt;/div&gt;
+
+    &lt;div class="w3-row-padding w3-margin-top"&gt;
+        &lt;div class="w3-col m6 w3-card w3-padding"&gt;
+            &lt;h3&gt;Coluna 1&lt;/h3&gt;
+            &lt;p&gt;Conteúdo da coluna 1.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="w3-col m6 w3-card w3-padding"&gt;
+            &lt;h3&gt;Coluna 2&lt;/h3&gt;
+            &lt;p&gt;Conteúdo da coluna 2.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;button class="w3-button w3-blue w3-round w3-margin"&gt;Clique Aqui&lt;/button&gt;
+
+    &lt;/body&gt;
+    &lt;/html&gt;</code></pre>
+
+        <h3 class="car-title" style="font-size:1.5rem; margin-top:32px;">🎯 Outras classes legais</h3>
+        <table class="table table-bordered" style="background:#222; color:#fff;">
+            <thead>
+                <tr><th>Classe</th><th>Uso comum</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>w3-bar</code></td><td>Menu de navegação horizontal</td></tr>
+                <tr><td><code>w3-bar-item</code></td><td>Item do menu</td></tr>
+                <tr><td><code>w3-dropdown-hover</code></td><td>Menu dropdown ao passar mouse</td></tr>
+                <tr><td><code>w3-modal</code></td><td>Janela modal popup</td></tr>
+                <tr><td><code>w3-animate-top</code></td><td>Animação de entrada</td></tr>
+                <tr><td><code>w3-opacity</code></td><td>Transparência</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    <script>
+        // Animação da navbar igual ao index.html
+        let lastScroll = 0;
+        const topBar = document.querySelector('.top-bar-fixed');
+        window.addEventListener('scroll', function() {
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll > lastScroll && currentScroll > 80) {
+                topBar.style.transform = 'translateY(-100%)';
+            } else {
+                topBar.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

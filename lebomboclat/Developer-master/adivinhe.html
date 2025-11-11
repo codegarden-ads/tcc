@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Adivinhe o Número - JS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+   <link rel="icon" type="image/jpeg" href="img/preto.png">
+  <style>
+    body {
+      background: linear-gradient(120deg, #181818 80%, #222 100%);
+      color: #fff;
+      font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+      padding-top: 90px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      margin: 28px 0 14px;
+      color: #ffd700;
+      font-family: 'Playfair Display', 'Montserrat', serif;
+      text-shadow: 0 2px 12px #000, 0 0 8px #fff8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 900;
+      font-size: 1.7rem;
+    }
+    .container {
+      background: #222;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 40px #0008;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: 2px solid #ffd700;
+      background: #181818;
+      color: #fff;
+      margin-top: 12px;
+    }
+    button {
+      margin-top: 18px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #d4af37, #181818);
+      color: #fff;
+      border: 2px solid #ffd700;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ffd700;
+      color: #181818;
+    }
+    .mensagem {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Adivinhe o Número</h1>
+  <div class="container">
+    <p>Digite um número entre 1 e 100:</p>
+    <input type="number" id="palpite" min="1" max="100" />
+    <button id="btnTentar">Tentar</button>
+    <div class="mensagem" id="mensagem"></div>
+    <div class="tentativas" id="tentativas"></div>
+    <button id="btnReiniciar" style="margin-top:20px; display:none;">Reiniciar Jogo</button>
+  </div>
+
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+    let tentativas = 0;
+
+    const mensagemEl = document.getElementById('mensagem');
+    const tentativasEl = document.getElementById('tentativas');
+    const btnTentar = document.getElementById('btnTentar');
+    const btnReiniciar = document.getElementById('btnReiniciar');
+    const inputPalpite = document.getElementById('palpite');
+
+    btnTentar.addEventListener('click', () => {
+      const palpite = Number(inputPalpite.value);
+      if (!palpite || palpite < 1 || palpite > 100) {
+        mensagemEl.style.color = '#ffa500';
+        mensagemEl.textContent = 'Por favor, digite um número válido entre 1 e 100.';
+        return;
+      }
+
+      tentativas++;
+      if (palpite === numeroSecreto) {
+        mensagemEl.style.color = '#90ee90';
+        mensagemEl.textContent = `🎉 Parabéns! Você acertou o número em ${tentativas} tentativa(s).`;
+        btnTentar.style.display = 'none';
+        btnReiniciar.style.display = 'inline-block';
+      } else if (palpite < numeroSecreto) {
+        mensagemEl.style.color = '#ffa500';
+        mensagemEl.textContent = '🔻 Tente um número maior!';
+      } else {
+        mensagemEl.style.color = '#ffa500';
+        mensagemEl.textContent = '🔺 Tente um número menor!';
+      }
+      tentativasEl.textContent = `Tentativas: ${tentativas}`;
+      inputPalpite.value = '';
+      inputPalpite.focus();
+    });
+
+    btnReiniciar.addEventListener('click', () => {
+      numeroSecreto = Math.floor(Math.random() * 100) + 1;
+      tentativas = 0;
+      mensagemEl.textContent = '';
+      tentativasEl.textContent = '';
+      btnTentar.style.display = 'inline-block';
+      btnReiniciar.style.display = 'none';
+      inputPalpite.value = '';
+      inputPalpite.focus();
+    });
+
+    inputPalpite.focus();
+  </script>
+</body>
+</html>

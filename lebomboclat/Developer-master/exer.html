@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Exercicíos</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #121212;
+        color: #ffd700;
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 10px;
+    }
+    h1 {
+        color: #d4af37;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    section {
+        background: #1e1e1e;
+        border: 2px solid #d4af37;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 8px;
+    }
+    .question {
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .custom-radio {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+        cursor: pointer;
+        position: relative;
+        padding-left: 32px;
+        font-size: 1rem;
+        user-select: none;
+        transition: color 0.2s;
+    }
+    .custom-radio input[type="radio"] {
+        opacity: 0;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 22px;
+        height: 22px;
+        margin: 0;
+        cursor: pointer;
+        z-index: 2;
+    }
+    .custom-radio .checkmark {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 22px;
+        width: 22px;
+        background-color: #232323;
+        border: 2px solid #d4af37;
+        border-radius: 50%;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+    }
+    .custom-radio input[type="radio"]:checked ~ .checkmark {
+        background-color: #d4af37;
+        border-color: #ffd700;
+        box-shadow: 0 0 0 2px #ffd70033;
+    }
+    .custom-radio .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+    .custom-radio input[type="radio"]:checked ~ .checkmark:after {
+        display: block;
+    }
+    .custom-radio .checkmark:after {
+        left: 6px;
+        top: 6px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #232323;
+    }
+    button {
+        background-color: #d4af37;
+        border: none;
+        color: #121212;
+        padding: 10px 20px;
+        margin-top: 10px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    button:hover {
+        background-color: #b8912d;
+    }
+    .feedback {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+    .correct {
+        background-color: #2e7d32;
+        color: #c8f5c8;
+    }
+    .incorrect {
+        background-color: #c62828;
+        color: #f5c8c8;
+    }
+</style>
+<script>
+    // Substitui todos os <label> por radio customizados ao carregar
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('section').forEach(section => {
+            section.querySelectorAll('label').forEach(label => {
+                const input = label.querySelector('input[type="radio"]');
+                if (input) {
+                    const text = label.innerHTML.replace(input.outerHTML, '').trim();
+                    const wrapper = document.createElement('label');
+                    wrapper.className = 'custom-radio';
+                    // Clona o input para evitar problemas de referência
+                    const inputClone = input.cloneNode(true);
+                    wrapper.appendChild(inputClone);
+                    const checkmark = document.createElement('span');
+                    checkmark.className = 'checkmark';
+                    wrapper.appendChild(checkmark);
+                    wrapper.append(' ' + text);
+                    label.replaceWith(wrapper);
+                }
+            });
+        });
+    });
+</script>
+</head>
+<body>
+<h1>EXERCICÍOS</h1>
+<section id="q1">
+    <div class="question">1. Qual é a tag correta para criar um parágrafo em HTML?</div>
+    <label><input type="radio" name="q1" value="a" /> p</label>
+    <label><input type="radio" name="q1" value="b" /> div</label>
+    <label><input type="radio" name="q1" value="c" /> span</label>
+    <label><input type="radio" name="q1" value="d" /> header</label>
+    <button onclick="checkAnswer('q1', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q1"></div>
+</section>
+
+<section id="q2">
+    <div class="question">2. Qual atributo é usado para definir o endereço de um link?</div>
+    <label><input type="radio" name="q2" value="a" /> href</label>
+    <label><input type="radio" name="q2" value="b" /> src</label>
+    <label><input type="radio" name="q2" value="c" /> link</label>
+    <label><input type="radio" name="q2" value="d" /> address</label>
+    <button onclick="checkAnswer('q2', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q2"></div>
+</section>
+
+<section id="q3">
+    <div class="question">3. Como se escreve um comentário em HTML?</div>
+    <label><input type="radio" name="q3" value="a" /> -- comentário --</label>
+    <label><input type="radio" name="q3" value="b" /> !-- comentário --</label>
+    <label><input type="radio" name="q3" value="c" /> // comentário</label>
+    <label><input type="radio" name="q3" value="d" /> /* comentário */</label>
+    <button onclick="checkAnswer('q3', 'b')">Verificar</button>
+    <div class="feedback" id="feedback-q3"></div>
+</section>
+
+<section id="q4">
+    <div class="question">4. Qual tag HTML é usada para inserir uma imagem?</div>
+    <label><input type="radio" name="q4" value="a" /> image</label>
+    <label><input type="radio" name="q4" value="b" /> img</label>
+    <label><input type="radio" name="q4" value="c" /> picture</label>
+    <label><input type="radio" name="q4" value="d" /> src</label>
+    <button onclick="checkAnswer('q4', 'b')">Verificar</button>
+    <div class="feedback" id="feedback-q4"></div>
+</section>
+
+<section id="q5">
+    <div class="question">5. Qual tag cria uma lista não ordenada?</div>
+    <label><input type="radio" name="q5" value="a" /> ol</label>
+    <label><input type="radio" name="q5" value="b" /> li</label>
+    <label><input type="radio" name="q5" value="c" /> ul</label>
+    <label><input type="radio" name="q5" value="d" /> list</label>
+    <button onclick="checkAnswer('q5', 'c')">Verificar</button>
+    <div class="feedback" id="feedback-q5"></div>
+</section>
+
+<section id="q6">
+    <div class="question">6. Qual atributo da tag img serve para texto alternativo?</div>
+    <label><input type="radio" name="q6" value="a" /> alt</label>
+    <label><input type="radio" name="q6" value="b" /> title</label>
+    <label><input type="radio" name="q6" value="c" /> src</label>
+    <label><input type="radio" name="q6" value="d" /> href</label>
+    <button onclick="checkAnswer('q6', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q6"></div>
+</section>
+
+<section id="q7">
+    <div class="question">7. Qual é a tag usada para criar um título de nível 1?</div>
+    <label><input type="radio" name="q7" value="a" /> h1</label>
+    <label><input type="radio" name="q7" value="b" /> title</label>
+    <label><input type="radio" name="q7" value="c" /> head</label>
+    <label><input type="radio" name="q7" value="d" /> header</label>
+    <button onclick="checkAnswer('q7', 'a')">Verificar</button>
+    <div class="feedback" id="feedback-q7"></div>
+</section>
+
+<section id="q8">
+    <div class="question">8. Qual tag define o corpo do documento HTML?</div>
+    <label><input type="radio" name="q8" value="a" /> head</label>
+    <label><input type="radio" name="q8" value="b" /> title</label>
+    <label><input type="radio" name="q8" value="c" /> body</label>
+    <label><input type="radio" name="q8" value="d" /> html</label>
+    <button onclick="checkAnswer('q8', 'c')">Verificar</button>
+    <div class="feedback" id="feedback-q8"></div>
+</section>
+
+<section id="q9">
+    <div class="question">9. Qual tag cria uma lista ordenada?</div>
+    <label><input type="radio" name="q9" value="a" /> ul</label>
+    <label><input type="radio" name="q9" value="b" /> ol</label>
+    <label><input type="radio" name="q9" value="c" /> li</label>
+    <label><input type="radio" name="q9" value="d" /> list</label>
+    <button onclick="checkAnswer('q9', 'b')">Verificar</button>
+    <div class="feedback" id="feedback-q9"></div>
+</section>
+
+<section id="q10">
+    <div class="question">10. Qual tag insere um vídeo em uma página HTML?</div>
+    <label><input type="radio" name="q10" value="a" /> media</label>
+    <label><input type="radio" name="q10" value="b" /> movie</label>
+    <label><input type="radio" name="q10" value="c" /> video</label>
+    <label><input type="radio" name="q10" value="d" /> clip</label>
+    <button onclick="checkAnswer('q10', 'c')">Verificar</button>
+    <div class="feedback" id="feedback-q10"></div>
+</section>
+ <button onclick="window.history.back()" style="display:block;margin:30px auto 0 auto;">Voltar</button>
+<script>
+  function checkAnswer(questionId, correctAnswer) {
+    const radios = document.getElementsByName(questionId);
+    let selected = null;
+    for (const r of radios) {
+      if (r.checked) {
+        selected = r.value;
+        break;
+      }
+    }
+    const feedback = document.getElementById('feedback-' + questionId);
+    if (!selected) {
+      feedback.textContent = 'Por favor, selecione uma resposta.';
+      feedback.className = 'feedback incorrect';
+      return;
+    }
+    if (selected === correctAnswer) {
+      feedback.textContent = 'Resposta correta! 🎉';
+      feedback.className = 'feedback correct';
+    } else {
+      feedback.textContent = 'Resposta incorreta. Tente novamente.';
+      feedback.className = 'feedback incorrect';
+    }
+  }
+</script>
+
+</body>
+</html>

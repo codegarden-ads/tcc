@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Jogo da Forca</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+ <link rel="icon" type="image/jpeg" href="img/preto.png">
+<style>
+  body {
+    background: linear-gradient(120deg, #181818 80%, #222 100%);
+    color: #fff;
+    font-family: 'Montserrat', 'Open Sans', Arial, sans-serif;
+    padding-top: 90px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    margin: 28px 0 14px;
+    color: #ffd700;
+    font-family: 'Playfair Display', 'Montserrat', serif;
+    text-shadow: 0 2px 12px #000, 0 0 8px #fff8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 1.7rem;
+  }
+  .container {
+    background: #222;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 8px 40px #0008;
+  }
+  .word {
+    font-size: 2rem;
+    letter-spacing: 10px;
+    margin: 20px 0;
+    user-select: none;
+  }
+  .letters {
+    margin: 20px 0;
+  }
+  .letters button {
+    background: linear-gradient(135deg, #232323 70%, #d4af37 100%);
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.2rem;
+    margin: 5px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 40px;
+    height: 40px;
+  }
+  .letters button:hover:not(:disabled) {
+    background: #ffd700;
+    color: #181818;
+  }
+  .letters button:disabled {
+    background: #fffbe6;
+    color: #181818;
+    cursor: default;
+  }
+  .status {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  .hangman {
+    font-family: monospace;
+    white-space: pre;
+    margin-top: 20px;
+    color: #ffd700;
+  }
+  button#reset {
+    margin-top: 30px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #d4af37, #181818);
+    color: #fff;
+    border: 2px solid #ffd700;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button#reset:hover {
+    background: #ffd700;
+    color: #181818;
+  }
+</style>
+</head>
+<body>
+  <h1>Jogo da Forca</h1>
+  <div class="container">
+    <div class="hangman" id="hangman"></div>
+    <div class="word" id="word"></div>
+    <div class="letters" id="letters"></div>
+    <div class="status" id="status"></div>
+    <button id="reset" style="display:none;">Reiniciar Jogo</button>
+  </div>
+
+  <script>
+    const palavras = [
+      "PYTHON", "PROGRAMACAO", "DESENVOLVEDOR", "TECNOLOGIA",
+      "COMPUTADOR", "JOGO", "DESAFIO", "ALGORITMO", "SOFTWARE"
+    ];
+
+    const hangmanStages = [
+      `
+      
+      
+      
+      
+      
+      _______`,
+      `
+      
+      |
+      |
+      |
+      |
+      _______`,
+      `
+      _______
+      |     |
+      |
+      |
+      |
+      _______`,
+      `
+      _______
+      |     |
+      |     O
+      |
+      |
+      _______`,
+      `
+      _______
+      |     |
+      |     O
+      |     |
+      |
+      _______`,
+      `
+      _______
+      |     |
+      |     O
+      |    /|\\
+      |
+      _______`,
+      `
+      _______
+      |     |
+      |     O
+      |    /|\\
+      |    / \\
+      _______`
+    ];
+
+    let palavraSecreta = "";
+    let letrasDescobertas = [];
+    let tentativas = 0;
+    const maxTentativas = hangmanStages.length - 1;
+
+    const wordEl = document.getElementById("word");
+    const lettersEl = document.getElementById("letters");
+    const statusEl = document.getElementById("status");
+    const hangmanEl = document.getElementById("hangman");
+    const resetBtn = document.getElementById("reset");
+
+    function iniciarJogo() {
+      palavraSecreta = palavras[Math.floor(Math.random() * palavras.length)];
+      letrasDescobertas = [];
+      tentativas = 0;
+      statusEl.textContent = "";
+      resetBtn.style.display = "none";
+      gerarTeclado();
+      atualizarDisplay();
+    }
+
+    function gerarTeclado() {
+      lettersEl.innerHTML = "";
+      for(let i=65; i<=90; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = String.fromCharCode(i);
+        btn.addEventListener("click", () => letraSelecionada(btn));
+        lettersEl.appendChild(btn);
+      }
+    }
+
+    function letraSelecionada(btn) {
+      const letra = btn.textContent;
+      btn.disabled = true;
+
+      if (palavraSecreta.includes(letra)) {
+        letrasDescobertas.push(letra);
+      } else {
+        tentativas++;
+      }
+      atualizarDisplay();
+      checarFim();
+    }
+
+    function atualizarDisplay() {
+      hangmanEl.textContent = hangmanStages[tentativas];
+      let displayPalavra = "";
+      for (const letra of palavraSecreta) {
+        displayPalavra += letrasDescobertas.includes(letra) ? letra + " " : "_ ";
+      }
+      wordEl.textContent = displayPalavra.trim();
+    }
+
+    function checarFim() {
+      // Vitória
+      let venceu = palavraSecreta.split("").every(letra => letrasDescobertas.includes(letra));
+      if (venceu) {
+        statusEl.textContent = "🎉 Parabéns! Você ganhou!";
+        statusEl.style.color = "#90ee90";
+        desabilitarTeclado();
+        resetBtn.style.display = "inline-block";
+        return;
+      }
+      // Derrota
+      if (tentativas >= maxTentativas) {
+        statusEl.textContent = `😞 Você perdeu! A palavra era: ${palavraSecreta}`;
+        statusEl.style.color = "#ff6347";
+        desabilitarTeclado();
+        resetBtn.style.display = "inline-block";
+      }
+    }
+
+    function desabilitarTeclado() {
+      const botoes = lettersEl.querySelectorAll("button");
+      botoes.forEach(btn => btn.disabled = true);
+    }
+
+    resetBtn.addEventListener("click", iniciarJogo);
+
+    // Começa o jogo quando a página carrega
+    iniciarJogo();
+  </script>
+</body>
+</html>

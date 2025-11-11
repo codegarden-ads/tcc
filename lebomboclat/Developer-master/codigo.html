@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Executor Multilínguas + HTML/CSS</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Open+Sans:wght@400;700&family=Fira+Mono:wght@400;700&family=Montserrat:wght@700&family=Roboto+Mono:wght@500&display=swap');
+
+    body {
+        background: #181818;
+        color: #fff;
+        font-family: 'Open Sans', 'Montserrat', Arial, sans-serif;
+        padding: 30px;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+    }
+    /* Animated gradient background using pseudo-element */
+    body::before {
+        content: "";
+        position: fixed;
+        z-index: -2;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(120deg, #232526 0%, #181818 50%, #ffd700 100%);
+        background-size: 200% 200%;
+        animation: gradientMove 8s ease-in-out infinite;
+        opacity: 0.85;
+    }
+    /* Animated floating particles */
+    body::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        top: 0; left: 0; right: 0; bottom: 0;
+        pointer-events: none;
+        background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" fill-opacity="0.12"/><circle cx="80" cy="20" r="1.5" fill="gold" fill-opacity="0.18"/><circle cx="20" cy="80" r="1.5" fill="gold" fill-opacity="0.18"/><circle cx="70" cy="70" r="1.2" fill="white" fill-opacity="0.10"/><circle cx="30" cy="30" r="1.2" fill="white" fill-opacity="0.10"/></svg>');
+        background-size: 120px 120px;
+        animation: particlesMove 22s linear infinite;
+        opacity: 0.7;
+    }
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes particlesMove {
+        0% { background-position: 0 0; }
+        100% { background-position: 120px 240px; }
+    }
+
+    h1 {
+        color: #ffd700;
+        font-family: 'Montserrat', 'Oswald', sans-serif;
+        letter-spacing: 2.5px;
+        font-size: 2.7rem;
+        margin-bottom: 24px;
+        text-shadow: 0 4px 24px #000, 0 1px 0 #d4af37;
+        animation: fadeInDown 1s cubic-bezier(.77,0,.18,1);
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    label {
+        font-family: 'Montserrat', 'Open Sans', sans-serif;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        font-size: 1.13rem;
+        color: #ffd700;
+        transition: color 0.3s;
+        text-shadow: 0 1px 8px #00000033;
+    }
+    select, textarea, pre, button {
+        width: 100%;
+        padding: 14px;
+        margin: 14px 0;
+        border: 1.5px solid #333;
+        background: rgba(30,30,30,0.95);
+        color: #fff;
+        font-size: 1.08rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px 0 rgba(0,0,0,0.08);
+        transition: border 0.3s, box-shadow 0.3s, background 0.4s;
+        font-family: 'Open Sans', 'Roboto Mono', 'Montserrat', Arial, sans-serif;
+    }
+    select:focus, textarea:focus {
+        border-color: #ffd700;
+        box-shadow: 0 0 0 2px #ffd70044;
+        outline: none;
+        background: #232526;
+    }
+    select {
+        font-family: 'Montserrat', 'Open Sans', sans-serif;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #ffd700;
+        background: #232526;
+    }
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+        font-family: 'Fira Mono', 'Roboto Mono', 'Consolas', monospace;
+        font-size: 1.08rem;
+        background: #232526;
+        color: #fffbe7;
+        border-left: 3px solid #ffd700;
+        transition: background 0.4s;
+    }
+    button {
+        background: linear-gradient(90deg, #ffd700 0%, #ffb300 100%);
+        color: #181818;
+        font-family: 'Montserrat', 'Open Sans', sans-serif;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 2px 8px 0 #ffd70044;
+        letter-spacing: 1.2px;
+        font-size: 1.13rem;
+        transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+        border-radius: 8px;
+    }
+    button:hover, button:focus {
+        background: linear-gradient(90deg, #ffb300 0%, #ffd700 100%);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 6px 24px 0 #ffd70066;
+        color: #232526;
+    }
+    pre {
+        background: rgba(20,20,20,0.98);
+        min-height: 110px;
+        white-space: pre-wrap;
+        border-left: 4px solid #ffd700;
+        font-family: 'Fira Mono', 'Roboto Mono', 'Consolas', monospace;
+        font-size: 1.07rem;
+        letter-spacing: 0.7px;
+        color: #fffbe7;
+        opacity: 0;
+        animation: fadeIn 0.7s 0.2s forwards;
+        transition: background 0.4s, border 0.3s;
+    }
+    iframe {
+        width: 100%;
+        height: 320px;
+        background: #fff;
+        border: 1.5px solid #444;
+        margin-top: 18px;
+        border-radius: 8px;
+        box-shadow: 0 2px 16px 0 #00000022;
+        opacity: 0;
+        animation: fadeIn 0.7s 0.2s forwards;
+        transition: box-shadow 0.4s;
+    }
+    select, textarea, button, pre, iframe {
+        box-sizing: border-box;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(24px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-32px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+<body>
+
+  <h1>Executor de Códigos</h1>
+
+  <label for="linguagem">Escolha a linguagem:</label>
+  <select id="linguagem">
+    <option value="html">HTML/CSS/JS (Visual)</option>
+    <option value="71">Python</option>
+    <option value="63">JavaScript</option>
+    <option value="68">PHP</option>
+    <option value="82">SQL</option>
+    <option value="54">C++</option>
+    <option value="62">Java</option>
+    <option value="51">C#</option>
+    <option value="50">C</option>
+  </select>
+
+  <textarea id="codigo" rows="10"> Escreva seu código aqui</textarea>
+  <button onclick="executarCodigo()">Executar</button>
+  <pre id="saida">resultado aparecerá aqui...</pre>
+  <iframe id="visual" style="display:none;"></iframe>
+
+  <script>
+    function encodeBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function decodeBase64(str) {
+      try {
+        return decodeURIComponent(escape(atob(str)));
+      } catch {
+        return atob(str);
+      }
+    }
+
+    async function executarCodigo() {
+      const codigo = document.getElementById("codigo").value;
+      const linguagem = document.getElementById("linguagem").value;
+      const output = document.getElementById("saida");
+      const iframe = document.getElementById("visual");
+
+      output.style.display = "block";
+      iframe.style.display = "none";
+      output.textContent = "Executando...";
+
+      if (linguagem === "html") {
+        output.style.display = "none";
+        iframe.style.display = "block";
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        doc.open();
+        doc.write(codigo);
+        doc.close();
+        return;
+      }
+
+      const resposta = await fetch("https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=true&wait=true", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-RapidAPI-Key": "4b7d94b681mshe82aab608d7d57fp175e6fjsn8c92fb097631",
+          "X-RapidAPI-Host": "judge0-ce.p.rapidapi.com"
+        },
+        body: JSON.stringify({
+          language_id: parseInt(linguagem),
+          source_code: encodeBase64(codigo)
+        })
+      });
+
+      const resultado = await resposta.json();
+
+      const saida = resultado.stdout 
+        ? decodeBase64(resultado.stdout) 
+        : resultado.stderr 
+          ? decodeBase64(resultado.stderr) 
+          : "Nenhuma saída recebida.";
+
+      output.textContent = saida;
+    }
+  </script>
+
+</body>
+</html>
+
